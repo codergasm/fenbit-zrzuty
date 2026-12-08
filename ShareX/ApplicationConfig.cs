@@ -39,7 +39,7 @@ namespace ShareX
 
         public DateTime FirstTimeRunDate = DateTime.Now;
         public bool ShowStartScreen = true;
-        public bool ShowIconPackPrompt = true;
+        public bool ShowIconPackPrompt = false; // fenbit Zrzuty: bez okna wyboru ikon (opis odnosi się do wersji ShareX)
         public string FileUploadDefaultDirectory = "";
         public int NameParserAutoIncrementNumber = 0;
         public List<QuickTaskInfo> QuickTaskPresets = QuickTaskInfo.DefaultPresets;
@@ -291,8 +291,7 @@ namespace ShareX
 
         #region Actions toolbar
 
-        public List<HotkeyType> ActionsToolbarList = new List<HotkeyType>() { HotkeyType.RectangleRegion, HotkeyType.PrintScreen, HotkeyType.ScreenRecorder,
-            HotkeyType.None, HotkeyType.FileUpload, HotkeyType.ClipboardUploadWithContentViewer };
+        public List<HotkeyType> ActionsToolbarList = new List<HotkeyType>() { HotkeyType.RectangleRegion, HotkeyType.PrintScreen, HotkeyType.ScreenRecorder }; // fenbit Zrzuty: bez wysyłki (D13)
 
         public bool ActionsToolbarRunAtStartup = false;
 

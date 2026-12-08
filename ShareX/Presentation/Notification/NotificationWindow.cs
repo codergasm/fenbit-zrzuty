@@ -236,9 +236,9 @@ public partial class NotificationWindow : Window
 
         TextContent.IsVisible = !hasImage;
         ImageCaption.IsVisible = hasCaption;
-        TitleText.Text = config.Title ?? string.Empty;
+        TitleText.Text = ShareX.Fenbit.Marka.ZamienTytul(config.Title); // fenbit Zrzuty: tytuł „ShareX” z wywołań
         BodyText.Text = config.Text ?? string.Empty;
-        ImageTitleText.Text = config.Title ?? string.Empty;
+        ImageTitleText.Text = ShareX.Fenbit.Marka.ZamienTytul(config.Title);
         ImageBodyText.Text = config.Text ?? string.Empty;
         TitleText.IsVisible = hasTitle;
         BodyText.IsVisible = hasText;

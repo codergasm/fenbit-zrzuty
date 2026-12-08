@@ -58,6 +58,17 @@ public static class Marka
     }
 
     /// <summary>
+    /// Tytuł z literałem nazwy ShareX na początku („ShareX” albo „ShareX - …”, np. w powiadomieniach); dalsza część
+    /// tytułu (np. nazwa pliku) zostaje bez zmian.
+    /// </summary>
+    public static string ZamienTytul(string? tytul)
+    {
+        if (string.IsNullOrEmpty(tytul)) return string.Empty;
+        if (tytul == NazwaBazowa) return Nazwa;
+        return tytul.StartsWith(NazwaBazowa + " - ", StringComparison.Ordinal) ? Nazwa + tytul[NazwaBazowa.Length..] : tytul;
+    }
+
+    /// <summary>
     /// Raz przy starcie: tytuł każdego okna Avalonii i każdy zasób tekstowy klas <c>Strings</c> podanych zestawów
     /// pokazuje nazwę marki zamiast nazwy ShareX.
     /// </summary>

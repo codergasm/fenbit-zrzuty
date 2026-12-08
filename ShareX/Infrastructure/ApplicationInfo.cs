@@ -51,7 +51,7 @@ internal static class ApplicationInfo
         ShareXBuild.Unknown;
 #endif
 
-    internal const bool Dev = true;
+    internal static readonly bool Dev = false; // fenbit Zrzuty: wydanie bez dopisku „Dev” przy wersji
 
     internal static string VersionText
     {

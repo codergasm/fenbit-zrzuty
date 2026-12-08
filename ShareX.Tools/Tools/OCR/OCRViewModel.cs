@@ -233,7 +233,7 @@ public sealed partial class OCRViewModel : ViewModelBase, IDisposable
     [RelayCommand]
     private void OpenService()
     {
-        if (!CanUseResult || SelectedServiceLink == null)
+        if (!CanUseResult || SelectedServiceLink == null || ShareX.Fenbit.BezSieci.Wlaczone) // fenbit Zrzuty (D13)
         {
             return;
         }

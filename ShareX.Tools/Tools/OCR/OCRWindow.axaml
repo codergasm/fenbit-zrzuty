@@ -76,7 +76,8 @@
                         </Grid>
                     </Border>
 
-                    <Border Grid.Row="2" Classes="tool-panel">
+                    <!-- fenbit Zrzuty: bez usług w sieci (tekst z OCR w adresie do wyszukiwarek i tłumaczy, D13) -->
+                    <Border Grid.Row="2" Classes="tool-panel" IsVisible="False">
                         <Grid RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="9">
                             <TextBlock Grid.Row="0" Classes="section-heading" Text="{x:Static localization:Strings.OCRWindow_Services}"/>
                             <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">

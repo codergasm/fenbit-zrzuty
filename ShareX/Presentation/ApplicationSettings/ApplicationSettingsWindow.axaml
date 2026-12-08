@@ -754,8 +754,8 @@
                                 </StackPanel>
                             </Border>
 
-                            <!-- fenbit Zrzuty: bez ustawień wysyłki (D13) -->
-                            <Border Classes="section-card" controls:SettingsSearch.IsPanel="True" IsVisible="False">
+                            <!-- fenbit Zrzuty: bez ustawień wysyłki (D13); bez IsPanel, bo wyszukiwarka ustawień pokazuje każdy panel strony -->
+                            <Border Classes="section-card" IsVisible="False">
                                 <StackPanel Spacing="6">
                                     <TextBlock Classes="section-title" Text="{x:Static res:Strings.ApplicationSettingsWindow_AdvancedUpload}"/>
                                     <StackPanel>
@@ -779,10 +779,10 @@
                             <Border Classes="section-card" controls:SettingsSearch.IsPanel="True">
                                 <StackPanel Spacing="6">
                                     <TextBlock Classes="section-title" Text="{x:Static res:Strings.ApplicationSettingsWindow_AdvancedPaths}"/>
-                                    <StackPanel>
+                                    <StackPanel IsVisible="False"><!-- fenbit Zrzuty: bez konfiguracji usług przesyłania (D13) -->
                                         <CheckBox Classes="setting" Content="{x:Static res:Strings.ApplicationSettingsWindow_UseMachineSpecificUploadersConfig}" IsChecked="{Binding UseMachineSpecificUploadersConfig, Mode=TwoWay}"/>
                                     </StackPanel>
-                                    <Grid ColumnDefinitions="240,*" ColumnSpacing="8">
+                                    <Grid ColumnDefinitions="240,*" ColumnSpacing="8" IsVisible="False">
                                         <StackPanel VerticalAlignment="Center">
                                             <TextBlock Text="{x:Static res:Strings.ApplicationSettingsWindow_CustomUploadersConfigPath}" FontWeight="Normal"/>
                                         </StackPanel>

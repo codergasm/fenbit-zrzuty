@@ -15,12 +15,31 @@ z GPL 3.0 §5 a ten plik wymienia każdy zmieniony plik z powodem i datą. Licen
 - Obok zwykłego ShareX: własny katalog osobisty, klucz rejestru, muteks i kanał, bez wpisów powłoki i bez autostartu.
 
 Program buduje i przypina repozytorium fenbit (skrypty `zrzuty-build.ps1` i `zrzuty-aktualizuj.ps1` programu Wrzut,
-przypięcie tagu ShareX i commitu tego repozytorium w `zasoby/zrzuty/wersja.json`).
+przypięcie tagu ShareX i commitu tego repozytorium w `zasoby/zrzuty/wersja.json`). Pełny przepis budowania rozdawanego
+pliku jest niżej, w sekcji „Budowanie”, więc samo to repozytorium wystarcza do odtworzenia programu.
+
+## Budowanie
+
+Rozdawany program powstaje z czystego drzewa jednego commitu gałęzi `fenbit/glowna` (np. `git archive <commit>`),
+bez plików spoza commitu:
+
+1. W korzeniu drzewa plik `global.json` przypinający .NET SDK builda (dziś 11.0.100; tag celuje w .NET 10):
+   `{ "sdk": { "version": "11.0.100", "rollForward": "disable" } }`.
+2. Publikacja samodzielna dla Windows x64 bez symboli debugowania, z commitem w metadanych (okno „O programie”):
+   `dotnet publish "ShareX\ShareX.csproj" -c Release -p:Platform=x64 -r win-x64 --self-contained true -p:DebugType=none "-p:FenbitCommit=<commit>" -o <katalog wyniku>`.
+3. Z wyniku usunięte pliki `*.pdb` (symbole paczek NuGet); dołożone `LICENSE.txt`, katalog `Licenses`, ten plik oraz
+   `ZRODLO.txt` (nazwa programu, licencja, adres źródła `https://github.com/codergasm/fenbit-zrzuty/tree/<commit>`,
+   tag ShareX i wersja SDK).
+4. Sprawdzenia: plik `fenbitZrzuty.exe` w wyniku, brak hosta Native Messaging (`ShareX_NativeMessagingHost.exe`).
+
+Program Wrzut robi te kroki skryptem `zrzuty-build.ps1` (z manifestem SHA-256 każdego pliku wyniku), a przed
+publikacją sprawdza drzewo strażnikiem połączeń sieciowych (każdy klient sieci poza miejscami z listy niżej to błąd).
 
 ## Baza i scalanie nowych wydań ShareX
 
 - Baza: tag ShareX `v22.4.0` (commit `08bfff15e748a945944e609aca7faffbe888c7af`, wydanie 2026-11-08). Bierzemy
-  najnowsze stabilne wydanie ShareX opublikowane co najmniej 14 dni wcześniej.
+  najnowsze stabilne wydanie ShareX opublikowane co najmniej 14 dni wcześniej; wiek liczymy od późniejszej z dwóch
+  dat: daty tagu i dnia, w którym tag pierwszy raz pojawił się w naszym klonie (datę tagu ustawia jego autor).
 - Nowe wydanie: `fenbit/glowna` dostaje tag ShareX zwykłym `git merge` na gałęzi roboczej `fenbit/scalenie-<tag>`
   (skrypt `zrzuty-aktualizuj.ps1`: wybór tagu, scalenie, build, próba sieci, lista konfliktów). Scalamy przy wydaniu
   ShareX z poprawkami bezpieczeństwa i raz na kwartał; konflikt rozwiązuje sesja toru `wrzut`, a każde miejsce zmiany
@@ -35,12 +54,12 @@ przypięcie tagu ShareX i commitu tego repozytorium w `zasoby/zrzuty/wersja.json
 |---|---|---|---|
 | `ZMIANY-FENBIT.md` | ten plik | GPL 3.0 §5 a, reguła scalania | 2026-12-08 |
 | `Directory.build.props` | właściwości `FenbitNazwa`, `FenbitPlik`, `FenbitZrodlo`, metadane zestawów (nazwa, źródło, commit z buildu), `Company`, `Product`, `Copyright` z zachowaniem praw ShareX Team | marka jako jedna dana builda | 2026-12-08 |
-| `ShareX.Avalonia/Fenbit/Fenbit.cs` (nowy) | `Marka`: nazwa, źródło i commit z metadanych, zamiana nazwy w tytułach okien i zasobach tekstowych; `BezSieci`: gniazdo odmawiające połączeń, klient HTTP bez sieci, odmowa FTP, SFTP i SMTP | marka, bez sieci | 2026-12-08 |
+| `ShareX.Avalonia/Fenbit/Fenbit.cs` (nowy) | `Marka`: nazwa, źródło i commit z metadanych, zamiana nazwy w tytułach okien i zasobach tekstowych, tytuł z nazwą ShareX na początku (powiadomienia); `BezSieci`: gniazdo odmawiające połączeń, klient HTTP bez sieci, odmowa FTP, SFTP, SMTP i pingu | marka, bez sieci | 2026-12-08, 2026-12-09 |
 | `ShareX/Fenbit/FenbitZrzuty.cs` (nowy) | lista zadań i zadań po zrzucie wyciętych (wysyłka, skracanie adresów, analiza obrazu w usługach, monitor sieci), start marki | bez sieci, marka | 2026-12-08 |
 | `ShareX/Program.cs` | start marki na początku `Main` | marka | 2026-12-08 |
 | `ShareX/ShareX.csproj` | plik `fenbitZrzuty.exe` (`AssemblyName`), opis pliku z marki, bez hosta Native Messaging, jego manifestów i ikony skojarzenia `.sxcu` w wyniku | marka, izolacja | 2026-12-08 |
 | `ShareX/ShareX_Icon.ico`, `ShareX.HelpersLib/Resources/ShareX_Icon.ico`, `ShareX_Icon_White.ico`, `ShareX_Logo.png` | znak fenbit Zrzuty zamiast logo ShareX (te same nazwy plików) | marka | 2026-12-08 |
-| `ShareX/Infrastructure/ApplicationInfo.cs` | nazwa z marki (katalog osobisty `Dokumenty\fenbit Zrzuty`, kanał, tytuły), własny muteks jednej instancji | marka, izolacja | 2026-12-08 |
+| `ShareX/Infrastructure/ApplicationInfo.cs` | nazwa z marki (katalog osobisty `Dokumenty\fenbit Zrzuty`, kanał, tytuły), własny muteks jednej instancji; wersja bez dopisku „Dev” (pole tylko do odczytu zamiast stałej, bez ostrzeżeń o martwym kodzie) | marka, izolacja | 2026-12-08, 2026-12-09 |
 | `ShareX/SystemOptions.cs` | klucz rejestru `SOFTWARE\fenbit Zrzuty`; `DisableUpdateCheck` i `DisableUpload` zawsze włączone | izolacja, bez aktualizacji i wysyłki | 2026-12-08 |
 | `ShareX/IntegrationHelpers.cs` | sprawdzanie i tworzenie wpisów powłoki (menu kontekstowe, „Wyślij do”, skojarzenia `.sxcu` i `.sxie`, hosty Native Messaging, Steam) i odinstalowanie wyłączone | izolacja od zwykłego ShareX | 2026-12-08 |
 | `ShareX/Infrastructure/FileTypeRegistration.cs` | bez rejestrowania skojarzeń plików przy starcie | izolacja | 2026-12-08 |
@@ -48,14 +67,18 @@ przypięcie tagu ShareX i commitu tego repozytorium w `zasoby/zrzuty/wersja.json
 | `ShareX/CleanupManager.cs` | sprząta własny katalog tymczasowy zamiast `%TEMP%\ShareX` | izolacja | 2026-12-08 |
 | `ShareX.HelpersLib/HttpClientFactory.cs` | gniazdo każdego klienta HTTP odmawia połączenia (wysyłka, aktualizacje, pobieranie) | bez sieci | 2026-12-08 |
 | `ShareX.UploadersLib/FileUploaders/FTP.cs`, `SFTP.cs`, `Email.cs` | odmowa przed utworzeniem klienta FTP, SFTP i SMTP | bez sieci | 2026-12-08 |
-| `ShareX.Tools/Tools/AnalyzeImage/GeminiProvider.cs`, `OpenRouterProvider.cs`, `ShareX.ImageEditor/Presentation/Views/EditorView.axaml.cs` | własne klienty HTTP zastąpione klientem bez sieci (analiza obrazu, wczytanie obrazu z adresu w edytorze) | bez sieci | 2026-12-08 |
+| `ShareX.HelpersLib/PingHelper.cs`, `ShareX.HelpersLib/Helpers/Helpers.cs`, `ShareX.Tools/Tools/NetworkMonitor/NetworkMonitorProbe.cs` | odmowa przed pingiem ICMP (monitor sieci wycięty z menu i zadań, `SendPing` bez wywołań; odmowa pilnuje przyszłych wywołań) | bez sieci | 2026-12-09 |
+| `ShareX.Tools/Tools/OCR/OCRWindow.axaml`, `OCRViewModel.cs` | okno OCR bez usług w sieci (wyszukiwarki i tłumacze dostawały rozpoznany tekst w adresie): panel usług ukryty, polecenie otwarcia usługi nic nie robi; rozpoznawanie lokalne zostaje | bez sieci | 2026-12-09 |
+| `ShareX/Presentation/Notification/NotificationWindow.cs` | tytuł powiadomienia z nazwą marki, gdy wywołanie podaje „ShareX” albo „ShareX - …” (literał w kodzie, nie zasób) | marka | 2026-12-09 |
+| `ShareX/Presentation/ActionsToolbar/ActionsToolbarWindow.axaml.cs`, `ActionsToolbarEditorWindow.axaml.cs` | zadania wycięte usuwane z listy paska działań także z zapisanych ustawień | bez wysyłki | 2026-12-09 |
+| `ShareX.Tools/Tools/AnalyzeImage/GeminiProvider.cs`, `OpenRouterProvider.cs`, `ShareX.ImageEditor/Presentation/Views/EditorView.axaml.cs`, `ShareX.HistoryLib/Views/HistoryWindow.axaml.cs` | własne klienty HTTP zastąpione klientem bez sieci (analiza obrazu, wczytanie obrazu z adresu w edytorze, podgląd pozycji historii z adresu) | bez sieci | 2026-12-08, 2026-12-09 |
 | `ShareX/TaskHelpers.cs` | zadania wycięte nie wykonują się (skróty, polecenia, menu); bez przeglądarki magazynów zdalnych | bez sieci | 2026-12-08 |
 | `ShareX/WorkerTask.cs` | bez analizy obrazu po zrzucie | bez sieci | 2026-12-08 |
-| `ShareX/ApplicationConfig.cs` | środkowy przycisk na ikonie w zasobniku: nagranie ekranu zamiast wysyłki ze schowka | bez wysyłki | 2026-12-08 |
+| `ShareX/ApplicationConfig.cs` | środkowy przycisk na ikonie w zasobniku: nagranie ekranu zamiast wysyłki ze schowka; domyślny pasek działań bez przycisków wysyłki; bez okna wyboru ikon przy pierwszym oknie głównym (jego opis odnosi się do wersji ShareX) | bez wysyłki, marka | 2026-12-08, 2026-12-09 |
 | `ShareX/Presentation/MainWindow/MainMenuBuilder.cs` | bez darowizn, X i Discorda; bez analizy obrazu, przeglądarki magazynów zdalnych i monitora sieci w narzędziach; zadania po zrzucie bez wyciętych | bez sieci, marka | 2026-12-08 |
 | `ShareX/Presentation/HotkeySettings/HotkeySettingsAvaloniaService.cs`, `ActionsToolbar/ActionsToolbarEditorWindow.axaml.cs`, `TaskSettings/TaskSettingsPageBuilder.cs`, `ApplicationSettings/ApplicationSettingsViewModel.cs` | listy zadań bez wyciętych; w zadaniu skrótu bez kart zadań po wysyłce, miejsc docelowych i kont | bez wysyłki | 2026-12-08 |
 | `ShareX/Presentation/TaskSettings/TaskSettingsViewModel.cs` | z sekcji wysyłki zostaje nazewnictwo plików zapisu pod jego nazwą | bez wysyłki | 2026-12-08 |
-| `ShareX/Presentation/ApplicationSettings/ApplicationSettingsViewModel.cs`, `ApplicationSettingsWindow.axaml` | bez stron integracji, wysyłki i pośrednika sieci, bez opcji wyłączenia wysyłki | bez sieci, izolacja | 2026-12-08 |
+| `ShareX/Presentation/ApplicationSettings/ApplicationSettingsViewModel.cs`, `ApplicationSettingsWindow.axaml` | bez stron integracji, wysyłki i pośrednika sieci; na stronie „Zaawansowane” bez karty wysyłki (karta poza wyszukiwarką ustawień, która inaczej pokazuje każdy panel strony) i bez konfiguracji usług przesyłania | bez sieci, izolacja | 2026-12-08, 2026-12-09 |
 | `ShareX/Presentation/ApplicationSettings/ApplicationSettingsViewModel.cs`, `StartScreen/StartScreenViewModel.cs` | flagi języków z zasobów zestawu `fenbitZrzuty` | plik programu | 2026-12-08 |
 | `ShareX/Presentation/About/AboutWindow.axaml.cs` | „O programie”: marka, informacja „na podstawie ShareX (ShareX Team)”, GPL 3.0, adres źródła z commitem, lista zmian, licencje bibliotek, projekt bazowy (krótkie opisy odnośników); bez odnośników do serwisów ShareX | GPL 3.0, marka | 2026-12-08, 2026-12-09 |
 | `ShareX/Presentation/ActionsToolbar/ActionsToolbarWindow.axaml` | nazwa w pasku działań z marki | marka | 2026-12-08 |
@@ -66,8 +89,13 @@ przypięcie tagu ShareX i commitu tego repozytorium w `zasoby/zrzuty/wersja.json
 - Nazwy ShareX w przestrzeniach nazw, projektach, plikach źródłowych, bibliotekach `ShareX.*.dll`, klasie okien
   natywnych `ShareX.NativeOverlay` i nazwie pliku dziennika w katalogu osobistym (człowiek ich nie widzi w interfejsie).
 - Odnośniki pomocy do dokumentacji ShareX (otwiera je przeglądarka, program sam się nie łączy).
-- Zamiana nazwy w tekstach jest mechaniczna („ShareX” na „fenbit Zrzuty”), więc kilka zdań brzmi nienaturalnie
-  (np. okno wyboru ikon wspomina „fenbit Zrzuty 21”).
+- Odnośnik w oknie metadanych pliku: otwiera w przeglądarce adres zapisany w samych metadanych (np. strona autora
+  zdjęcia), po kliknięciu człowieka; program nie wysyła tam treści.
+- Strona „Formaty schowka” w ustawieniach aplikacji (wzorce tekstu kopiowanego z zadań) i podpowiedź strony kopii
+  zapasowej o historii przesyłania: teksty bez działania sieciowego.
+- Zamiana nazwy w tekstach jest mechaniczna („ShareX” na „fenbit Zrzuty”), więc kilka zdań może brzmieć
+  nienaturalnie; jedyne znane zdanie z numerem wersji ShareX (opis ikon w oknie wyboru ikon) nie jest pokazywane,
+  bo okno wyboru ikon jest wyłączone.
 - Projekty `ShareX.Setup`, `ShareX.Steam`, `ShareX.NativeMessagingHost` i `ShareX.ImageEditor.App` zostają w
   rozwiązaniu, ale build fenbit (publikacja `ShareX/ShareX.csproj`) ich nie buduje ani nie rozdaje.
 - Nagrywanie przez FFmpeg (poza domyślnym nagrywaniem natywnym) zapisuje ustawienia sterownika `screen-capture-recorder`

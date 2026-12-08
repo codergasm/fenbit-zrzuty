@@ -80,6 +80,7 @@ internal sealed class NetworkMonitorProbe : INetworkMonitorProbe
     {
         try
         {
+            ShareX.Fenbit.BezSieci.Odmow("ping"); // fenbit Zrzuty (D13)
             using Ping ping = new();
             Stopwatch stopwatch = Stopwatch.StartNew();
             PingReply reply = await ping.SendPingAsync(endpoint.Host, (int)timeout.TotalMilliseconds)

@@ -54,6 +54,7 @@ public partial class ActionsToolbarWindow : Window
         RequestedThemeVariant = ThemeManager.GetCurrentTheme();
         Topmost = ApplicationState.Settings.ActionsToolbarStayTopMost;
         ApplicationState.Settings.ActionsToolbarList ??= [];
+        ApplicationState.Settings.ActionsToolbarList.RemoveAll(FenbitZrzuty.CzyWyciete); // fenbit Zrzuty: także z zapisanych ustawień (D13)
 
         ToolTip.SetTip(TitleHandle, Strings.ActionsToolbarWindow_Tip);
         ToolTip.SetPlacement(TitleHandle, PlacementMode.Top);

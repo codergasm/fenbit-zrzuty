@@ -50,7 +50,7 @@ namespace ShareX.HistoryLib;
 
 public partial class HistoryWindow : Window
 {
-    private static readonly HttpClient PreviewHttpClient = new();
+    private static readonly HttpClient PreviewHttpClient = ShareX.Fenbit.BezSieci.NowyKlient(); // fenbit Zrzuty (D13): podgląd bez pobierania z adresu
 
     private readonly HistoryManagerSQLite _historyManager;
     private readonly HistorySettings _settings;

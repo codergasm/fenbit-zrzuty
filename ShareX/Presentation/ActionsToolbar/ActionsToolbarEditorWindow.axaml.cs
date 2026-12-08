@@ -57,6 +57,7 @@ public partial class ActionsToolbarEditorWindow : Window
         _toolbarChanged = toolbarChanged;
 
         ApplicationState.Settings.ActionsToolbarList ??= [];
+        ApplicationState.Settings.ActionsToolbarList.RemoveAll(FenbitZrzuty.CzyWyciete); // fenbit Zrzuty (D13)
         foreach (HotkeyType action in ApplicationState.Settings.ActionsToolbarList)
         {
             _items.Add(new ActionsToolbarItem(action));
