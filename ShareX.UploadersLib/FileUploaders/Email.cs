@@ -111,6 +111,8 @@ namespace ShareX.UploadersLib.FileUploaders
 
         public void Send(string toEmail, string subject, string body, Stream stream, string fileName)
         {
+            ShareX.Fenbit.BezSieci.Odmow("SMTP"); // fenbit Zrzuty (D13)
+
             using (SmtpClient smtp = new SmtpClient()
             {
                 Host = SmtpServer,

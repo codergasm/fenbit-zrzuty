@@ -33,8 +33,9 @@ namespace ShareX;
 
 internal static class ApplicationInfo
 {
-    internal const string Name = "ShareX";
-    internal const string MutexName = "82E6AC09-0FEF-4390-AD9F-0DD3F5561EFC";
+    // fenbit Zrzuty: nazwa z marki (katalog osobisty, kanał, tytuły) i własny muteks, obok zwykłego ShareX.
+    internal static readonly string Name = ShareX.Fenbit.Marka.Nazwa;
+    internal const string MutexName = "5B0E3C59-7D3A-4F2B-9C61-2F4A8E7B1D30";
     internal static readonly string PipeName = $"{Environment.MachineName}-{Environment.UserName}-{Name}";
 
     internal const ShareXBuild Build =

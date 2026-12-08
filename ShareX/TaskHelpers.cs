@@ -76,7 +76,7 @@ namespace ShareX
 
         public static async Task ExecuteJob(TaskSettings taskSettings, HotkeyType job, string filePath = null)
         {
-            if (job == HotkeyType.None) return;
+            if (job == HotkeyType.None || FenbitZrzuty.CzyWyciete(job)) return; // fenbit Zrzuty (D13)
 
             DebugHelper.WriteLine("Executing: " + job.GetLocalizedDescription());
 
@@ -1739,6 +1739,8 @@ namespace ShareX
 
         public static void OpenRemoteStorageBrowser()
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return; // fenbit Zrzuty (D13)
+
             SettingManager.WaitUploadersConfig();
 
             UploadersConfig config = ApplicationState.UploadersConfig;

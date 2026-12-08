@@ -2103,9 +2103,9 @@ namespace ShareX.ImageEditor.Presentation.Views
 
             try
             {
-                using var httpClient = new HttpClient();
+                using var httpClient = ShareX.Fenbit.BezSieci.NowyKlient(); // fenbit Zrzuty (D13)
                 httpClient.Timeout = TimeSpan.FromSeconds(30);
-                httpClient.DefaultRequestHeaders.Add("User-Agent", "ShareX");
+                httpClient.DefaultRequestHeaders.Add("User-Agent", ShareX.Fenbit.Marka.Nazwa);
 
                 var response = await httpClient.GetAsync(url);
                 response.EnsureSuccessStatusCode();

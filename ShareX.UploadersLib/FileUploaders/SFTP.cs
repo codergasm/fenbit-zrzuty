@@ -44,6 +44,7 @@ namespace ShareX.UploadersLib.FileUploaders
 
         public SFTP(FTPAccount account)
         {
+            ShareX.Fenbit.BezSieci.Odmow("SFTP"); // fenbit Zrzuty (D13)
             Account = account;
         }
 

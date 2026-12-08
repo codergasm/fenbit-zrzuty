@@ -5,6 +5,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:res="using:ShareX.Localization"
+        xmlns:fenbit="using:ShareX.Fenbit"
         mc:Ignorable="d"
         d:DesignWidth="320"
         d:DesignHeight="40"
@@ -73,7 +74,7 @@
                     <Border x:Name="TitleHandle"
                             Classes="toolbar-title"
                             PointerPressed="OnTitlePointerPressed">
-                        <TextBlock Text="ShareX"
+                        <TextBlock Text="{x:Static fenbit:Marka.Nazwa}"
                                    FontSize="13"
                                    FontWeight="SemiBold"
                                    IsHitTestVisible="False"

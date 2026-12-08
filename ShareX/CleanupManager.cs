@@ -96,7 +96,7 @@ namespace ShareX
 
             if (!string.IsNullOrEmpty(tempFolder))
             {
-                string folderPath = Path.Combine(tempFolder, "ShareX");
+                string folderPath = Path.Combine(tempFolder, ApplicationInfo.Name); // fenbit Zrzuty: nie katalog tymczasowy ShareX
 
                 if (Directory.Exists(folderPath))
                 {

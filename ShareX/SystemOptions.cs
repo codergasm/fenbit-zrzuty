@@ -31,7 +31,8 @@ namespace ShareX
 {
     public static class SystemOptions
     {
-        private const string RegistryPath = @"SOFTWARE\ShareX";
+        // fenbit Zrzuty: własny klucz rejestru, obok zwykłego ShareX.
+        private static readonly string RegistryPath = @"SOFTWARE\" + ShareX.Fenbit.Marka.Nazwa;
 
         public static bool DisableUpdateCheck { get; private set; }
         public static bool DisableUpload { get; private set; }
@@ -40,8 +41,9 @@ namespace ShareX
 
         public static void UpdateSystemOptions()
         {
-            DisableUpdateCheck = GetSystemOptionBoolean("DisableUpdateCheck");
-            DisableUpload = GetSystemOptionBoolean("DisableUpload");
+            // fenbit Zrzuty: bez aktualizacji ShareX i bez wysyłki zawsze, niezależnie od rejestru (D13).
+            DisableUpdateCheck = ShareX.Fenbit.BezSieci.Wlaczone || GetSystemOptionBoolean("DisableUpdateCheck");
+            DisableUpload = ShareX.Fenbit.BezSieci.Wlaczone || GetSystemOptionBoolean("DisableUpload");
             DisableLogging = GetSystemOptionBoolean("DisableLogging");
             PersonalPath = GetSystemOptionString("PersonalPath");
         }

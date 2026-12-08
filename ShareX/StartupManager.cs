@@ -59,6 +59,8 @@ namespace ShareX
 #if MicrosoftStore
                 return (StartupState)packageTask.State;
 #else
+                if (ShareX.Fenbit.BezSieci.Wlaczone) return StartupState.Disabled; // fenbit Zrzuty: start daje program Wrzut
+
                 if (ShortcutHelpers.CheckShortcut(Environment.SpecialFolder.Startup, "ShareX", StartupTargetPath))
                 {
                     if (Registry.GetValue(@"HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\StartupFolder",
@@ -93,6 +95,8 @@ namespace ShareX
                     throw new NotSupportedException();
                 }
 #else
+                if (ShareX.Fenbit.BezSieci.Wlaczone) return; // fenbit Zrzuty: bez własnego autostartu
+
                 if (value == StartupState.Enabled || value == StartupState.Disabled)
                 {
                     ShortcutHelpers.SetShortcut(value == StartupState.Enabled, Environment.SpecialFolder.Startup, "ShareX", StartupTargetPath, "-silent");

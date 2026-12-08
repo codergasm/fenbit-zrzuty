@@ -238,9 +238,7 @@ internal sealed class TaskSettingsPageBuilder
             Card(Strings.TaskSettingsWindow_Task, Row(Strings.TaskSettingsWindow_TaskLabel, TaskMenu(() => _settings.Job, value => _settings.Job = value)),
                 Row(Strings.TaskSettingsWindow_Description, Text(() => _settings.Description, value => _settings.Description = value))),
             Card(Strings.TaskSettingsWindow_AfterCaptureTasks, Check(Strings.TaskSettingsWindow_OverrideAfterCaptureTasks, afterCaptureOverride), afterCapture),
-            Card(Strings.TaskSettingsWindow_AfterUploadTasks, Check(Strings.TaskSettingsWindow_OverrideAfterUploadTasks, afterUploadOverride), afterUpload),
-            Card(Strings.TaskSettingsWindow_Destinations, Check(Strings.TaskSettingsWindow_OverrideDestinations, destinationsOverride), destinations),
-            Card(Strings.TaskSettingsWindow_UploaderAccounts, accountControls.ToArray()),
+            // fenbit Zrzuty: bez kart zadań po wysyłce, miejsc docelowych i kont wysyłki (D13).
             Card(Strings.TaskSettingsWindow_ScreenshotsFolder, Check(Strings.TaskSettingsWindow_OverrideScreenshotsFolder, folderOverride), folderRow));
     }
 
@@ -1604,7 +1602,7 @@ internal sealed class TaskSettingsPageBuilder
 
         button.Click += (_, _) =>
         {
-            List<HotkeyType> tasks = Helpers.GetEnums<HotkeyType>().ToList();
+            List<HotkeyType> tasks = Helpers.GetEnums<HotkeyType>().Where(task => !FenbitZrzuty.CzyWyciete(task)).ToList(); // fenbit Zrzuty (D13)
             List<MenuItem> rootItems = [CreateTaskMenuItem(HotkeyType.None, getter(), SelectTask)];
 
             foreach (IGrouping<string, HotkeyType> category in tasks

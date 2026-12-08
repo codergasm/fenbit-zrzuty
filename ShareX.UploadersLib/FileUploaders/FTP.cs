@@ -105,6 +105,7 @@ namespace ShareX.UploadersLib.FileUploaders
 
         public FTP(FTPAccount account)
         {
+            ShareX.Fenbit.BezSieci.Odmow("FTP"); // fenbit Zrzuty (D13)
             Account = account;
 
             client = new FtpClient()

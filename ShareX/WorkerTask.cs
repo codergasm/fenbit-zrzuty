@@ -769,7 +769,8 @@ namespace ShareX
                     FileHelpers.OpenFolderWithFile(Info.FilePath);
                 }
 
-                if (Info.TaskSettings.AfterCaptureJob.HasFlag(AfterCaptureTasks.AnalyzeImage) && Info.DataType == EDataType.Image)
+                if (Info.TaskSettings.AfterCaptureJob.HasFlag(AfterCaptureTasks.AnalyzeImage) && Info.DataType == EDataType.Image &&
+                    !FenbitZrzuty.CzyWyciete(AfterCaptureTasks.AnalyzeImage)) // fenbit Zrzuty (D13)
                 {
                     TaskHelpers.AnalyzeImage(Info.FilePath, Info.TaskSettings);
                 }

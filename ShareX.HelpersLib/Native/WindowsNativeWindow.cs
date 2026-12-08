@@ -47,7 +47,7 @@ public sealed class WindowsNativeWindow : IDisposable
     {
         if (!OperatingSystem.IsWindows()) throw new PlatformNotSupportedException("Native overlays require Windows.");
         _ = WindowClass.Value;
-        Handle = CreateWindowEx((uint)extendedStyle, ClassName, title, (uint)WindowStyles.WS_POPUP,
+        Handle = CreateWindowEx((uint)extendedStyle, ClassName, ShareX.Fenbit.Marka.ZamienNazwe(title), (uint)WindowStyles.WS_POPUP, // fenbit Zrzuty
             bounds.X, bounds.Y, bounds.Width, bounds.Height, IntPtr.Zero, IntPtr.Zero,
             NativeMethods.GetModuleHandle(null), IntPtr.Zero);
         if (Handle == IntPtr.Zero) throw new Win32Exception(Marshal.GetLastWin32Error());

@@ -81,7 +81,7 @@ public partial class ActionsToolbarEditorWindow : Window
         List<MenuItem> rootItems = [];
         Dictionary<string, List<MenuItem>> categories = [];
 
-        foreach (HotkeyType action in Helpers.GetEnums<HotkeyType>())
+        foreach (HotkeyType action in Helpers.GetEnums<HotkeyType>().Where(action => !FenbitZrzuty.CzyWyciete(action))) // fenbit Zrzuty (D13)
         {
             EnumInfo info = new(action);
             string title = action == HotkeyType.None

@@ -86,6 +86,7 @@ namespace ShareX
 
         public static bool CheckShellContextMenuButton()
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return false; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             try
             {
                 return RegistryHelpers.CheckStringValue(ShellExtMenuFilesCmd, null, ShellExtPath) &&
@@ -101,6 +102,7 @@ namespace ShareX
 
         public static void CreateShellContextMenuButton(bool create)
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             try
             {
                 if (create)
@@ -138,6 +140,7 @@ namespace ShareX
 
         public static bool CheckEditShellContextMenuButton()
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return false; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             try
             {
                 return RegistryHelpers.CheckStringValue(ShellExtEditImageCmd, null, ShellExtEditPath);
@@ -152,6 +155,7 @@ namespace ShareX
 
         public static void CreateEditShellContextMenuButton(bool create)
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             try
             {
                 if (create)
@@ -184,6 +188,7 @@ namespace ShareX
 
         public static bool CheckPhotoEditorShellContextMenuButton()
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return false; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             try
             {
                 return RegistryHelpers.CheckStringValue(ShellExtPhotoEditorImageCmd, null, ShellExtPhotoEditorPath);
@@ -198,6 +203,7 @@ namespace ShareX
 
         public static void CreatePhotoEditorShellContextMenuButton(bool create)
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             try
             {
                 UnregisterPhotoEditorShellContextMenuButton();
@@ -227,6 +233,7 @@ namespace ShareX
 
         public static bool CheckCustomUploaderExtension()
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return false; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             try
             {
                 return RegistryHelpers.CheckStringValue(ShellCustomUploaderExtensionPath, null, ShellCustomUploaderExtensionValue) &&
@@ -242,6 +249,7 @@ namespace ShareX
 
         public static void CreateCustomUploaderExtension(bool create)
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             try
             {
                 if (create)
@@ -278,6 +286,7 @@ namespace ShareX
 
         public static bool CheckImageEffectExtension()
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return false; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             try
             {
                 return RegistryHelpers.CheckStringValue(ShellImageEffectExtensionPath, null, ShellImageEffectExtensionValue) &&
@@ -293,6 +302,7 @@ namespace ShareX
 
         public static void CreateImageEffectExtension(bool create)
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             try
             {
                 if (create)
@@ -329,6 +339,7 @@ namespace ShareX
 
         public static bool CheckChromeExtensionSupport()
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return false; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             try
             {
                 return RegistryHelpers.CheckStringValue(ChromeNativeMessagingHosts, null, ChromeHostManifestFilePath) && File.Exists(ChromeHostManifestFilePath);
@@ -343,6 +354,7 @@ namespace ShareX
 
         public static void CreateChromeExtensionSupport(bool create)
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             try
             {
                 if (create)
@@ -373,6 +385,7 @@ namespace ShareX
 
         public static bool CheckFirefoxAddonSupport()
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return false; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             try
             {
                 return RegistryHelpers.CheckStringValue(FirefoxNativeMessagingHosts, null, FirefoxHostManifestFilePath) && File.Exists(FirefoxHostManifestFilePath);
@@ -387,6 +400,7 @@ namespace ShareX
 
         public static void CreateFirefoxAddonSupport(bool create)
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             try
             {
                 if (create)
@@ -417,21 +431,25 @@ namespace ShareX
 
         public static bool CheckSendToMenuButton()
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return false; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             return ShortcutHelpers.CheckShortcut(Environment.SpecialFolder.SendTo, "ShareX", Environment.ProcessPath);
         }
 
         public static bool CreateSendToMenuButton(bool create)
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return false; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             return ShortcutHelpers.SetShortcut(create, Environment.SpecialFolder.SendTo, "ShareX", Environment.ProcessPath);
         }
 
         public static bool CheckSteamShowInApp()
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return false; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             return File.Exists(AppPaths.SteamInAppFilePath);
         }
 
         public static void SteamShowInApp(bool showInApp)
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             string path = AppPaths.SteamInAppFilePath;
 
             try
@@ -458,6 +476,7 @@ namespace ShareX
 
         public static void Uninstall()
         {
+            if (ShareX.Fenbit.BezSieci.Wlaczone) return; // fenbit Zrzuty: bez wpisów powłoki, rozszerzeń i hostów (izolacja od ShareX)
             StartupManager.State = StartupState.Disabled;
             CreateShellContextMenuButton(false);
             CreateEditShellContextMenuButton(false);

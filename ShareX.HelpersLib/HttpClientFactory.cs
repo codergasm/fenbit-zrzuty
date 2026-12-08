@@ -59,6 +59,8 @@ namespace ShareX.HelpersLib
                     SocketsHttpHandler handler = new SocketsHttpHandler()
                     {
                         AllowAutoRedirect = allowAutoRedirect,
+                        // fenbit Zrzuty: gniazdo odmawia każdego połączenia (D13).
+                        ConnectCallback = ShareX.Fenbit.BezSieci.OdmowPolaczenia,
                         ConnectTimeout = TimeSpan.FromSeconds(30),
                         PooledConnectionIdleTimeout = TimeSpan.FromMinutes(2),
                         PooledConnectionLifetime = TimeSpan.FromMinutes(10),

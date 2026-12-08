@@ -46,6 +46,7 @@ internal static class Program
     [STAThread]
     private static void Main(string[] args)
     {
+        FenbitZrzuty.Zainstaluj(); // fenbit Zrzuty: marka w tytułach okien i tekstach
         ApplicationDiagnostics.Initialize();
         _startTimer = Stopwatch.StartNew();
         ApplicationCommandLine.Initialize(args);

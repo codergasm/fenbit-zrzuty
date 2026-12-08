@@ -1,8 +1,19 @@
 <Project>
+  <!-- fenbit Zrzuty: marka jako dane builda (ZMIANY-FENBIT.md). FenbitCommit podaje skrypt zrzuty-build.ps1. -->
   <PropertyGroup>
-    <Company>ShareX Team</Company>
-    <Product>ShareX</Product>
-    <Copyright>Copyright (c) 2007-2026 ShareX Team</Copyright>
+    <FenbitNazwa>fenbit Zrzuty</FenbitNazwa>
+    <FenbitPlik>fenbitZrzuty</FenbitPlik>
+    <FenbitZrodlo>https://github.com/codergasm/fenbit-zrzuty</FenbitZrodlo>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="FenbitNazwa" Value="$(FenbitNazwa)" />
+    <AssemblyMetadata Include="FenbitZrodlo" Value="$(FenbitZrodlo)" />
+    <AssemblyMetadata Include="FenbitCommit" Value="$(FenbitCommit)" Condition="'$(FenbitCommit)' != ''" />
+  </ItemGroup>
+  <PropertyGroup>
+    <Company>fenbit</Company>
+    <Product>$(FenbitNazwa)</Product>
+    <Copyright>Copyright (c) 2007-2026 ShareX Team; zmiany fenbit (c) 2026; GPL-3.0</Copyright>
     <Version>22.4.0</Version>
     <EmbeddedResourceUseDependentUponConvention>true</EmbeddedResourceUseDependentUponConvention>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>

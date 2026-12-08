@@ -81,7 +81,8 @@ public sealed class ApplicationSettingsViewModel : INotifyPropertyChanged, IDisp
     public ObservableCollection<SettingsNavigationItem> NavigationItems { get; private set; } = [];
     public ObservableCollection<ClipboardFormatItem> ClipboardFormats { get; private set; } = [];
     public IReadOnlyList<LanguageOption> LanguageOptions { get; } = CreateLanguageOptions();
-    public IReadOnlyList<EnumOption<HotkeyType>> HotkeyTypeOptions { get; } = CreateEnumOptions<HotkeyType>();
+    public IReadOnlyList<EnumOption<HotkeyType>> HotkeyTypeOptions { get; } =
+        CreateEnumOptions<HotkeyType>().Where(x => !FenbitZrzuty.CzyWyciete(x.Value)).ToArray(); // fenbit Zrzuty (D13)
     public IReadOnlyList<EnumOption<UpdateChannel>> UpdateChannelOptions { get; } = CreateEnumOptions<UpdateChannel>();
     public IReadOnlyList<EnumOption<TaskViewMode>> TaskViewModeOptions { get; } = CreateEnumOptions<TaskViewMode>();
     public IReadOnlyList<EnumOption<ImagePreviewVisibility>> ImagePreviewOptions { get; } = CreateEnumOptions<ImagePreviewVisibility>();
@@ -163,7 +164,7 @@ public sealed class ApplicationSettingsViewModel : INotifyPropertyChanged, IDisp
 #if MicrosoftStore
             return false;
 #else
-            return true;
+            return !ShareX.Fenbit.BezSieci.Wlaczone; // fenbit Zrzuty: bez wpisów powłoki
 #endif
         }
     }
@@ -1015,15 +1016,13 @@ public sealed class ApplicationSettingsViewModel : INotifyPropertyChanged, IDisp
         [
             Nav("general", Strings.ApplicationSettingsWindow_General, AppIcons.Settings),
             Nav("theme", Strings.ApplicationSettingsWindow_Theme, AppIcons.Palette),
-            Nav("integration", Strings.ApplicationSettingsWindow_Integration, AppIcons.Plug),
+            // fenbit Zrzuty: bez stron integracji z powłoką i autostartu, wysyłki i pośrednika sieci (D13).
             Nav("paths", Strings.ApplicationSettingsWindow_Paths, AppIcons.Folder),
             Nav("settings", Strings.ApplicationSettingsWindow_Settings, AppIcons.DatabaseBackup),
             Nav("main-window", Strings.ApplicationSettingsWindow_MainWindow, AppIcons.Monitor),
             Nav("clipboard-formats", Strings.ApplicationSettingsWindow_ClipboardFormats, AppIcons.ClipboardList),
-            Nav("upload", Strings.ApplicationSettingsWindow_Upload, AppIcons.Upload),
             Nav("history", Strings.ApplicationSettingsWindow_History, AppIcons.History),
             Nav("print", Strings.ApplicationSettingsWindow_Print, AppIcons.Printer),
-            Nav("proxy", Strings.ApplicationSettingsWindow_Proxy, AppIcons.Network),
             Nav("advanced", Strings.ApplicationSettingsWindow_Advanced, AppIcons.Sliders)
         ];
     }
@@ -1212,7 +1211,7 @@ public sealed class ApplicationSettingsViewModel : INotifyPropertyChanged, IDisp
 
         string resourceName = LanguageHelper.GetCultureName(language).Split('-')[1].ToLowerInvariant();
 
-        using Stream stream = AssetLoader.Open(new Uri($"avares://ShareX/Resources/Flags/{resourceName}.png"));
+        using Stream stream = AssetLoader.Open(new Uri($"avares://{typeof(Program).Assembly.GetName().Name}/Resources/Flags/{resourceName}.png")); // fenbit Zrzuty: plik fenbitZrzuty
         return new AvaloniaBitmap(stream);
     }
 

@@ -754,7 +754,8 @@
                                 </StackPanel>
                             </Border>
 
-                            <Border Classes="section-card" controls:SettingsSearch.IsPanel="True">
+                            <!-- fenbit Zrzuty: bez ustawień wysyłki (D13) -->
+                            <Border Classes="section-card" controls:SettingsSearch.IsPanel="True" IsVisible="False">
                                 <StackPanel Spacing="6">
                                     <TextBlock Classes="section-title" Text="{x:Static res:Strings.ApplicationSettingsWindow_AdvancedUpload}"/>
                                     <StackPanel>

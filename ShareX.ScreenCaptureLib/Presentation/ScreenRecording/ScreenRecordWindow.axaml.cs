@@ -218,7 +218,7 @@ public partial class ScreenRecordWindow : Window, IDisposable
         _trayIcon = new TrayIcon
         {
             Menu = _trayMenu,
-            ToolTipText = "ShareX",
+            ToolTipText = ShareX.Fenbit.Marka.Nazwa, // fenbit Zrzuty
             IsVisible = false
         };
         _trayIcon.Clicked += OnTrayIconMouseClick;
@@ -816,7 +816,7 @@ public partial class ScreenRecordWindow : Window, IDisposable
             item.IsEnabled = enabled && (!ReferenceEquals(item, _trayRestartItem) || Status is ScreenRecordingStatus.Recording or ScreenRecordingStatus.Paused);
     }
 
-    private void SetTrayText(string text) => _trayIcon.ToolTipText = text.Truncate(63);
+    private void SetTrayText(string text) => _trayIcon.ToolTipText = ShareX.Fenbit.Marka.ZamienNazwe(text).Truncate(63); // fenbit Zrzuty
 
     private void SetTrayIcon(byte[] icon)
     {

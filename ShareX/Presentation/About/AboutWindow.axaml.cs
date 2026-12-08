@@ -58,8 +58,11 @@ public partial class AboutWindow : Window
             LogoImage, ClickerOverlay, ClickerParticleOverlay, SectionsViewer, ClickerHost, AboutPanel.Background,
             [BrandText, ProductNameText, AboutDetailsPanel, CopyrightText]);
 
+        // fenbit Zrzuty: marka, pochodzenie z ShareX, licencja, źródło z commitem i lista zmian (GPL-3.0).
+        BrandText.Text = ShareX.Fenbit.Marka.Nazwa;
+        BrandText.FontSize = 34;
         ProductNameText.Text = ApplicationInfo.Title;
-        CopyrightText.Text = Strings.AboutWindow_Copyright;
+        CopyrightText.Text = FenbitInformacja();
         SectionsControl.ItemsSource = CreateSections();
 
 #if STEAM
@@ -133,27 +136,31 @@ public partial class AboutWindow : Window
         }
     }
 
+    // fenbit Zrzuty: zamiast odnośników do serwisów ShareX źródło forka, lista zmian, licencja i projekt bazowy.
+    private static string FenbitCommit => string.IsNullOrEmpty(ShareX.Fenbit.Marka.Commit) ? "fenbit/glowna" : ShareX.Fenbit.Marka.Commit;
+
+    private static string FenbitInformacja()
+    {
+        string commit = string.IsNullOrEmpty(ShareX.Fenbit.Marka.Commit) ? "build lokalny" : "commit " + ShareX.Fenbit.Marka.Commit[..Math.Min(12, ShareX.Fenbit.Marka.Commit.Length)];
+        return $"Na podstawie programu ShareX (ShareX Team, Copyright (c) 2007-2026), licencja GNU GPL 3.0. " +
+            $"Kod źródłowy: {ShareX.Fenbit.Marka.Zrodlo} ({commit}), lista zmian w pliku ZMIANY-FENBIT.md.";
+    }
+
     private static IReadOnlyList<AboutSection> CreateSections()
     {
+        string zrodlo = ShareX.Fenbit.Marka.Zrodlo;
         return
         [
-            new AboutSection(Strings.AboutWindow_Team,
+            new AboutSection("Źródło i licencja",
             [
-                Link("Jaex", Links.Jaex),
-                Link("McoreD", Links.McoreD)
+                Link("Kod źródłowy", $"{zrodlo}/tree/{FenbitCommit}"),
+                Link("Lista zmian", $"{zrodlo}/blob/{FenbitCommit}/ZMIANY-FENBIT.md"),
+                Link("Licencja", $"{zrodlo}/blob/{FenbitCommit}/LICENSE.txt"),
+                Link("Licencje bibliotek", $"{zrodlo}/tree/{FenbitCommit}/Licenses")
             ]),
-            new AboutSection(Strings.AboutWindow_Links,
+            new AboutSection("Projekt bazowy",
             [
-                Link(Strings.AboutWindow_Website, Links.Website),
-                Link(Strings.AboutWindow_ProjectPage, Links.GitHub),
-                Link(Strings.AboutWindow_Changelog, Links.Changelog),
-                Link(Strings.AboutWindow_PrivacyPolicy, Links.PrivacyPolicy),
-                Link(Strings.AboutWindow_Donate, Links.Donate),
-                Link("X", Links.X),
-                Link("Discord", Links.Discord),
-                Link("Reddit", Links.Reddit),
-                Link("Steam", Links.Steam),
-                Link("Microsoft Store", Links.MicrosoftStore)
+                Link("ShareX (ShareX Team)", "https://github.com/ShareX/ShareX")
             ])
         ];
     }

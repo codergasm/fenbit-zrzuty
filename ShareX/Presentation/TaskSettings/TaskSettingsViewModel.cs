@@ -84,10 +84,9 @@ public sealed class TaskSettingsViewModel : INotifyPropertyChanged
             Child("capture-region", Strings.TaskSettingsWindow_RegionCapture, AppIcons.Crop),
             Child("capture-screen-recorder", Strings.TaskSettingsWindow_ScreenRecorder, AppIcons.Video),
             Child("capture-ocr", Strings.TaskSettingsWindow_OCR, AppIcons.TextRecognition)));
-        NavigationItems.Add(Parent("upload", Strings.TaskSettingsWindow_Upload, AppIcons.Upload,
-            Child("upload-file-naming", Strings.TaskSettingsWindow_FileNaming, AppIcons.FileEdit),
-            Child("upload-clipboard", Strings.TaskSettingsWindow_ClipboardUpload, AppIcons.Clipboard),
-            Child("upload-filters", Strings.TaskSettingsWindow_UploaderFilters, AppIcons.Filter)));
+        // fenbit Zrzuty: z sekcji wysyłki zostaje nazewnictwo plików zapisu, pod jego nazwą (D13).
+        NavigationItems.Add(Parent("upload", Strings.TaskSettingsWindow_FileNaming, AppIcons.FileEdit,
+            Child("upload-file-naming", Strings.TaskSettingsWindow_FileNaming, AppIcons.FileEdit)));
         NavigationItems.Add(Parent("tools", Strings.TaskSettingsWindow_Tools, AppIcons.Wrench,
             Child("tools-image-editor", Strings.TaskSettingsWindow_ImageEditor, AppIcons.Image),
             Child("tools-mouse-highlighter", Strings.MouseHighlighter, AppIcons.PointerClick)));
