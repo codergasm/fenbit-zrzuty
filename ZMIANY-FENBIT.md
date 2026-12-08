@@ -57,7 +57,7 @@ przypięcie tagu ShareX i commitu tego repozytorium w `zasoby/zrzuty/wersja.json
 | `ShareX/Presentation/TaskSettings/TaskSettingsViewModel.cs` | z sekcji wysyłki zostaje nazewnictwo plików zapisu pod jego nazwą | bez wysyłki | 2026-12-08 |
 | `ShareX/Presentation/ApplicationSettings/ApplicationSettingsViewModel.cs`, `ApplicationSettingsWindow.axaml` | bez stron integracji, wysyłki i pośrednika sieci, bez opcji wyłączenia wysyłki | bez sieci, izolacja | 2026-12-08 |
 | `ShareX/Presentation/ApplicationSettings/ApplicationSettingsViewModel.cs`, `StartScreen/StartScreenViewModel.cs` | flagi języków z zasobów zestawu `fenbitZrzuty` | plik programu | 2026-12-08 |
-| `ShareX/Presentation/About/AboutWindow.axaml.cs` | „O programie”: marka, informacja „na podstawie ShareX (ShareX Team)”, GPL 3.0, adres źródła z commitem, lista zmian, licencje bibliotek, projekt bazowy; bez odnośników do serwisów ShareX | GPL 3.0, marka | 2026-12-08 |
+| `ShareX/Presentation/About/AboutWindow.axaml.cs` | „O programie”: marka, informacja „na podstawie ShareX (ShareX Team)”, GPL 3.0, adres źródła z commitem, lista zmian, licencje bibliotek, projekt bazowy (krótkie opisy odnośników); bez odnośników do serwisów ShareX | GPL 3.0, marka | 2026-12-08, 2026-12-09 |
 | `ShareX/Presentation/ActionsToolbar/ActionsToolbarWindow.axaml` | nazwa w pasku działań z marki | marka | 2026-12-08 |
 | `ShareX.HelpersLib/ShareXResources.cs`, `ShareX.HelpersLib/Native/WindowsNativeWindow.cs`, `ShareX.ScreenCaptureLib/Presentation/ScreenRecording/ScreenRecordWindow.axaml.cs` | nazwa z marki (identyfikator klienta, tytuły okien natywnych, podpowiedź ikony nagrywania) | marka | 2026-12-08 |
 

@@ -149,18 +149,20 @@ public partial class AboutWindow : Window
     private static IReadOnlyList<AboutSection> CreateSections()
     {
         string zrodlo = ShareX.Fenbit.Marka.Zrodlo;
+        string repo = new Uri(zrodlo).AbsolutePath.Trim('/');
+        string commit = FenbitCommit.Length == 40 ? FenbitCommit[..12] : FenbitCommit;
         return
         [
             new AboutSection("Źródło i licencja",
             [
-                Link("Kod źródłowy", $"{zrodlo}/tree/{FenbitCommit}"),
-                Link("Lista zmian", $"{zrodlo}/blob/{FenbitCommit}/ZMIANY-FENBIT.md"),
-                Link("Licencja", $"{zrodlo}/blob/{FenbitCommit}/LICENSE.txt"),
-                Link("Licencje bibliotek", $"{zrodlo}/tree/{FenbitCommit}/Licenses")
+                new AboutLinkItem("Kod źródłowy", $"{repo} ({commit})", new Uri($"{zrodlo}/tree/{FenbitCommit}")),
+                new AboutLinkItem("Lista zmian", "ZMIANY-FENBIT.md", new Uri($"{zrodlo}/blob/{FenbitCommit}/ZMIANY-FENBIT.md")),
+                new AboutLinkItem("Licencja", "GNU GPL 3.0", new Uri($"{zrodlo}/blob/{FenbitCommit}/LICENSE.txt")),
+                new AboutLinkItem("Licencje bibliotek", "Licenses", new Uri($"{zrodlo}/tree/{FenbitCommit}/Licenses"))
             ]),
             new AboutSection("Projekt bazowy",
             [
-                Link("ShareX (ShareX Team)", "https://github.com/ShareX/ShareX")
+                new AboutLinkItem("ShareX (ShareX Team)", "ShareX/ShareX", new Uri("https://github.com/ShareX/ShareX"))
             ])
         ];
     }
