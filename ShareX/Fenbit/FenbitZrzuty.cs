@@ -68,6 +68,23 @@ internal static class FenbitZrzuty
 
     internal static bool CzyWyciete(AfterCaptureTasks zadanie) => ZadaniaPoZrzucieWyciete.Contains(zadanie);
 
+    /// <summary>Ustawienia zaawansowane zadania, które dotyczą wyłącznie wysyłki (kategorie wysyłki i opcje przy wysyłce plików).</summary>
+    private static readonly HashSet<string> UstawieniaWysylki = new(StringComparer.Ordinal)
+    {
+        nameof(TaskSettingsAdvanced.ProcessImagesDuringFileUpload),
+        nameof(TaskSettingsAdvanced.ProcessImagesDuringClipboardUpload),
+        nameof(TaskSettingsAdvanced.ProcessImagesDuringExtensionUpload),
+        nameof(TaskSettingsAdvanced.UseAfterCaptureTasksDuringFileUpload),
+        nameof(TaskSettingsAdvanced.TextTaskSaveAsFile),
+        nameof(TaskSettingsAdvanced.AutoClearClipboard)
+    };
+
+    internal static bool CzyUstawienieWysylki(PropertyInfo wlasciwosc)
+    {
+        string kategoria = wlasciwosc.GetCustomAttribute<System.ComponentModel.CategoryAttribute>()?.Category ?? string.Empty;
+        return kategoria.Contains("upload", StringComparison.OrdinalIgnoreCase) || UstawieniaWysylki.Contains(wlasciwosc.Name);
+    }
+
     /// <summary>Raz na początku Main: tytuły okien i zasoby tekstowe wszystkich zestawów programu z nazwą marki.</summary>
     internal static void Zainstaluj()
     {

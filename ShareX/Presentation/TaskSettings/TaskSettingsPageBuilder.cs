@@ -740,7 +740,7 @@ internal sealed class TaskSettingsPageBuilder
             EnabledCard(_captureOverride, Strings.TaskSettingsWindow_OpticalCharacterRecognition,
                 Row(Strings.TaskSettingsWindow_DefaultLanguage, language),
                 Check(Strings.TaskSettingsWindow_ProcessOCRSilently, silent), autoCopy,
-                Check(Strings.TaskSettingsWindow_CloseOCRWindowAfterOpeningServiceLink, () => options.CloseWindowAfterOpeningServiceLink, value => options.CloseWindowAfterOpeningServiceLink = value),
+                // fenbit Zrzuty: bez opcji odnośnika usługi OCR (usługi w sieci wycięte, D13).
                 Button(Strings.TaskSettingsWindow_OCRHelp, () => URLHelpers.OpenURL(Links.DocsOCR))));
     }
 
@@ -765,7 +765,7 @@ internal sealed class TaskSettingsPageBuilder
 
             capturePreview.Text = parser.Parse(upload.NameFormatPattern);
             parser.WindowText = _window.Title;
-            parser.ProcessName = "ShareX";
+            parser.ProcessName = typeof(Program).Assembly.GetName().Name; // fenbit Zrzuty: podgląd z nazwą procesu programu
             windowPreview.Text = parser.Parse(upload.NameFormatPatternActiveWindow);
         }
 
@@ -794,16 +794,12 @@ internal sealed class TaskSettingsPageBuilder
 
         return Page("upload-file-naming", Strings.TaskSettingsWindow_FileNaming, AppIcons.FileEdit,
             EnabledCard(_uploadOverride, Strings.TaskSettingsWindow_NamePatterns,
-                Row(Strings.TaskSettingsWindow_CaptureOrClipboardUpload, capturePatternTextBox), Row(Strings.TaskSettingsWindow_Preview, capturePreview),
+                // fenbit Zrzuty: wzorzec zrzutów pod nazwą „Przechwytywanie”, bez opcji wysyłki plików i zastępowania adresu wyniku (D13).
+                Row(Strings.TaskSettingsWindow_Capture + ":", capturePatternTextBox), Row(Strings.TaskSettingsWindow_Preview, capturePreview),
                 Row(Strings.TaskSettingsWindow_WindowCapture, windowPatternTextBox), Row(Strings.TaskSettingsWindow_Preview, windowPreview),
-                Check(Strings.TaskSettingsWindow_UseNamePatternForFileUploads, () => upload.FileUploadUseNamePattern, value => upload.FileUploadUseNamePattern = value),
-                Check(Strings.TaskSettingsWindow_ReplaceURLProblematicCharactersWithUnderscores, () => upload.FileUploadReplaceProblematicCharacters, value => upload.FileUploadReplaceProblematicCharacters = value),
                 Row(Strings.TaskSettingsWindow_AutoIncrementNumber, autoIncrement)),
             EnabledCard(_uploadOverride, Strings.TaskSettingsWindow_TimeZone,
-                Check(Strings.TaskSettingsWindow_UseCustomTimeZone, customTimeZone), Row(Strings.TaskSettingsWindow_TimeZoneLabel, timeZone)),
-            EnabledCard(_uploadOverride, Strings.TaskSettingsWindow_URLReplacement,
-                Check(Strings.TaskSettingsWindow_ReplaceResultURLUsingARegularExpression, regexReplace),
-                Row(Strings.TaskSettingsWindow_Pattern, regexPattern), Row(Strings.TaskSettingsWindow_Replacement, regexReplacement)));
+                Check(Strings.TaskSettingsWindow_UseCustomTimeZone, customTimeZone), Row(Strings.TaskSettingsWindow_TimeZoneLabel, timeZone)));
     }
 
     private Control BuildClipboardUploadPage()
@@ -1135,6 +1131,7 @@ internal sealed class TaskSettingsPageBuilder
         IEnumerable<IGrouping<string, PropertyInfo>> categories = typeof(TaskSettingsAdvanced)
             .GetProperties(BindingFlags.Instance | BindingFlags.Public)
             .Where(x => x.CanRead && x.CanWrite && x.GetCustomAttribute<BrowsableAttribute>()?.Browsable != false)
+            .Where(x => !FenbitZrzuty.CzyUstawienieWysylki(x)) // fenbit Zrzuty: bez ustawień wysyłki (D13)
             .GroupBy(x => x.GetCustomAttribute<CategoryAttribute>()?.Category ?? "General");
 
         foreach (IGrouping<string, PropertyInfo> category in categories)

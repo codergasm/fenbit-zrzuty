@@ -91,7 +91,7 @@ public sealed class TaskSettingsViewModel : INotifyPropertyChanged
             Child("tools-image-editor", Strings.TaskSettingsWindow_ImageEditor, AppIcons.Image),
             Child("tools-mouse-highlighter", Strings.MouseHighlighter, AppIcons.PointerClick)));
         NavigationItems.Add(Parent("actions", Strings.TaskSettingsWindow_Actions, AppIcons.Zap));
-        NavigationItems.Add(Parent("watch-folders", Strings.TaskSettingsWindow_WatchFolders, AppIcons.FolderSearch));
+        // fenbit Zrzuty: bez monitorowanych folderów (funkcja wysyła nowe pliki z folderu, D13).
         NavigationItems.Add(Parent("advanced", Strings.TaskSettingsWindow_Advanced, AppIcons.Sliders));
 
         SelectedNavigationItem = isDefault
