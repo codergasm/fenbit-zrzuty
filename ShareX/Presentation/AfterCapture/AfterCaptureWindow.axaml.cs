@@ -179,6 +179,7 @@ public partial class AfterCaptureWindow : Window
 
         return Helpers.GetEnums<AfterCaptureTasks>()
             .Where(task => !ignored.Contains(task) && !AfterCaptureGoals.GoalCaptureTasks.HasFlag(task))
+            .Where(task => !FenbitZrzuty.CzyWyciete(task)) // fenbit Zrzuty: bez analizy obrazu w usługach sieciowych (D13)
             .Select(task => new AfterCaptureTaskOption(task, task.GetLocalizedDescription(), selected.HasFlag(task)))
             .ToArray();
     }

@@ -311,7 +311,8 @@ internal static class TiffMetadataReader
             if (latitudeRef.Equals("S", StringComparison.OrdinalIgnoreCase)) latitudeValue = -latitudeValue;
             if (longitudeRef.Equals("W", StringComparison.OrdinalIgnoreCase)) longitudeValue = -longitudeValue;
             metadata.Add("GPS", "GPS Position", $"{latitudeValue:0.######}, {longitudeValue:0.######}");
-            metadata.Add("GPS", "Map", $"https://www.openstreetmap.org/?mlat={latitudeValue:0.######}&mlon={longitudeValue:0.######}#map=16/{latitudeValue:0.######}/{longitudeValue:0.######}");
+            // fenbit Zrzuty: bez pozycji „Map” (odnośnik niósł współrzędne zdjęcia do openstreetmap.org, D13).
+            if (!ShareX.Fenbit.BezSieci.Wlaczone) metadata.Add("GPS", "Map", $"https://www.openstreetmap.org/?mlat={latitudeValue:0.######}&mlon={longitudeValue:0.######}#map=16/{latitudeValue:0.######}/{longitudeValue:0.######}");
         }
 
         private static string? GetTagName(string group, ushort tag)

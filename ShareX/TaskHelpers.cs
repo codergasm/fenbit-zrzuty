@@ -925,13 +925,13 @@ namespace ShareX
             HistoryIntegration.ShowHistoryWindow(ApplicationState.HistoryManager, ApplicationState.Settings.HistorySettings,
                 new HistoryWindowServices
                 {
-                    UploadFile = filePath => UploadManager.UploadFile(filePath),
+                    UploadFile = ShareX.Fenbit.BezSieci.Wlaczone ? null : filePath => UploadManager.UploadFile(filePath), // fenbit Zrzuty (D13)
                     EditImage = filePath => AnnotateImageFromFile(filePath),
                     EditImageInPhotoEditor = filePath => OpenPhotoEditor(filePath),
                     TrimVideo = filePath => OpenVideoTrimmer(inputFilePath: filePath),
                     TrimAnimatedGif = filePath => OpenAnimatedGifTrimmer(filePath),
                     PinToScreen = filePath => PinToScreen(filePath),
-                    AnalyzeImage = filePath => AnalyzeImage(filePath),
+                    AnalyzeImage = ShareX.Fenbit.BezSieci.Wlaczone ? null : filePath => AnalyzeImage(filePath), // fenbit Zrzuty (D13)
                     ShowImage = ImageViewerWindowIntegration.ShowImage,
                     ShowImages = ImageViewerWindowIntegration.ShowImage
                 });
@@ -942,13 +942,13 @@ namespace ShareX
             HistoryIntegration.ShowImageHistoryWindow(ApplicationState.HistoryManager, ApplicationState.Settings.ImageHistorySettings,
                 new HistoryWindowServices
                 {
-                    UploadFile = filePath => UploadManager.UploadFile(filePath),
+                    UploadFile = ShareX.Fenbit.BezSieci.Wlaczone ? null : filePath => UploadManager.UploadFile(filePath), // fenbit Zrzuty (D13)
                     EditImage = filePath => AnnotateImageFromFile(filePath),
                     EditImageInPhotoEditor = filePath => OpenPhotoEditor(filePath),
                     TrimVideo = filePath => OpenVideoTrimmer(inputFilePath: filePath),
                     TrimAnimatedGif = filePath => OpenAnimatedGifTrimmer(filePath),
                     PinToScreen = filePath => PinToScreen(filePath),
-                    AnalyzeImage = filePath => AnalyzeImage(filePath),
+                    AnalyzeImage = ShareX.Fenbit.BezSieci.Wlaczone ? null : filePath => AnalyzeImage(filePath), // fenbit Zrzuty (D13)
                     ShowImage = ImageViewerWindowIntegration.ShowImage,
                     ShowImages = ImageViewerWindowIntegration.ShowImage
                 });
@@ -957,7 +957,7 @@ namespace ShareX
         public static void OpenStats()
         {
             HistoryIntegration.ShowStatsWindow(ApplicationState.HistoryManager,
-                image => UploadManager.RunImageTask(new TaskMetadata(image) { ProcessName = "ShareX" }, TaskSettings.GetDefaultTaskSettings()));
+                image => UploadManager.RunImageTask(new TaskMetadata(image) { ProcessName = typeof(Program).Assembly.GetName().Name }, TaskSettings.GetDefaultTaskSettings())); // fenbit Zrzuty: nazwa procesu programu
         }
 
         public static void OpenDebugLog()
@@ -2875,7 +2875,8 @@ namespace ShareX
         {
             if (SystemOptions.DisableUpload)
             {
-                MessageBox.Show(Strings.YourSystemAdminDisabledTheUploadFeature, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                // fenbit Zrzuty: wysyłki nie ma z założenia, nie z decyzji administratora; bez okna dla każdego pliku (D13).
+                if (!ShareX.Fenbit.BezSieci.Wlaczone) MessageBox.Show(Strings.YourSystemAdminDisabledTheUploadFeature, "ShareX", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 return false;
             }

@@ -55,7 +55,8 @@ public partial class ErrorWindow : Window
     {
         IsUnhandledException = unhandledException;
         LogFilePath = logFilePath;
-        BugReportPath = bugReportPath;
+        // fenbit Zrzuty: bez przycisku zgłoszenia, bo błędy forka nie należą do listy zgłoszeń ShareX.
+        BugReportPath = ShareX.Fenbit.Marka.Nazwa == ShareX.Fenbit.Marka.NazwaBazowa ? bugReportPath : null;
 
         if (IsUnhandledException)
         {

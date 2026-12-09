@@ -151,7 +151,8 @@ internal sealed class TaskSettingsPageBuilder
         pages.Add("capture-region", BuildRegionCapturePage());
         pages.Add("capture-screen-recorder", BuildScreenRecorderPage());
         pages.Add("capture-ocr", BuildOcrPage());
-        pages.Add("upload", ParentPage("upload", Strings.TaskSettingsWindow_Upload, AppIcons.Upload, _uploadOverride, Strings.TaskSettingsWindow_OverrideUploadSettings));
+        // fenbit Zrzuty: z sekcji wysyłki zostaje nazewnictwo plików, więc strona i jej karta zastępowania mówią o nazewnictwie (D13).
+        pages.Add("upload", ParentPage("upload", Strings.TaskSettingsWindow_FileNaming, AppIcons.FileEdit, _uploadOverride, FenbitZrzuty.ZastapNazewnictwo));
         pages.Add("upload-file-naming", BuildFileNamingPage());
         pages.Add("upload-clipboard", BuildClipboardUploadPage());
         pages.Add("upload-filters", BuildUploaderFiltersPage());

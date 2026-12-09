@@ -29,6 +29,7 @@
 using ShareX.Fenbit;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Reflection;
 
@@ -67,6 +68,13 @@ internal static class FenbitZrzuty
     internal static bool CzyWyciete(HotkeyType zadanie) => ZadaniaWyciete.Contains(zadanie);
 
     internal static bool CzyWyciete(AfterCaptureTasks zadanie) => ZadaniaPoZrzucieWyciete.Contains(zadanie);
+
+    /// <summary>
+    /// Karta zastępowania strony nazewnictwa plików w zadaniu skrótu: zasób ShareX mówi o ustawieniach przesyłania, a z
+    /// sekcji wysyłki zostaje tylko nazewnictwo plików. Tłumaczenia ShareX tego tekstu nie mają, więc polski albo angielski.
+    /// </summary>
+    internal static string ZastapNazewnictwo =>
+        CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "pl" ? "Zastąp ustawienia nazewnictwa plików" : "Override file naming settings";
 
     /// <summary>Ustawienia zaawansowane zadania, które dotyczą wyłącznie wysyłki (kategorie wysyłki i opcje przy wysyłce plików).</summary>
     private static readonly HashSet<string> UstawieniaWysylki = new(StringComparer.Ordinal)

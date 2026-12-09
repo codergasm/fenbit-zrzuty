@@ -1770,7 +1770,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             Submenu(Strings.MainWindow_ShareSelectedUrl, AppIcons.Share, BuildUrlSharingMenu,
                 !SystemOptions.DisableUpload && hasSelection && !isWorking && selected!.IsURLExist),
             Item(Strings.MainWindow_AnalyzeImage, AppIcons.Robot, _uploadInfoManager.AnalyzeImage,
-                hasSelection && !isWorking && selected!.IsImageFile),
+                hasSelection && !isWorking && selected!.IsImageFile && !ShareX.Fenbit.BezSieci.Wlaczone), // fenbit Zrzuty (D13)
             Item(Strings.MainWindow_SearchWithGoogleLens, AppIcons.Search, _uploadInfoManager.SearchImageUsingGoogleLens,
                 hasSelection && !isWorking && selected!.IsURLExist),
             Item(Strings.MainWindow_SearchWithBingVisualSearch, AppIcons.InspectWindow, _uploadInfoManager.SearchImageUsingBing,
@@ -2034,7 +2034,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
         else if (e.Key == Key.C && shift) _uploadInfoManager.CopyFile();
         else if (e.Key == Key.C && alt) _uploadInfoManager.CopyImage();
         else if (e.Key == Key.C && control) _uploadInfoManager.TryCopy();
-        else if (e.Key == Key.V && control) UploadManager.ClipboardUploadMainWindow();
+        else if (e.Key == Key.V && control && !ShareX.Fenbit.BezSieci.Wlaczone) UploadManager.ClipboardUploadMainWindow(); // fenbit Zrzuty (D13)
         else if (e.Key == Key.U && control) _uploadInfoManager.Upload();
         else if (e.Key == Key.D && control) _uploadInfoManager.Download();
         else if (e.Key == Key.E && control) _uploadInfoManager.EditImage();
@@ -2133,7 +2133,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
 
         bool hasFiles = e.DataTransfer.TryGetFiles()?.Any() == true;
         bool hasText = !string.IsNullOrEmpty(e.DataTransfer.TryGetText());
-        bool supported = hasFiles || hasText;
+        bool supported = (hasFiles || hasText) && !ShareX.Fenbit.BezSieci.Wlaczone; // fenbit Zrzuty: upuszczenie nie wysyła (D13)
 
         e.DragEffects = supported ? DragDropEffects.Copy : DragDropEffects.None;
         DropOverlay.IsVisible = supported;
@@ -2164,7 +2164,7 @@ public partial class MainWindow : Window, INotifyPropertyChanged
             return;
         }
 
-        UploadManager.DragDropUpload(e.DataTransfer);
+        if (!ShareX.Fenbit.BezSieci.Wlaczone) UploadManager.DragDropUpload(e.DataTransfer); // fenbit Zrzuty (D13)
         e.Handled = true;
     }
 
