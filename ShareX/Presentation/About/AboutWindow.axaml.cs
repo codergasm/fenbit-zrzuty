@@ -40,7 +40,7 @@ namespace ShareX;
 public partial class AboutWindow : Window
 {
     private readonly AvaloniaBitmap _logoBitmap;
-    private readonly ShareXClickerControl _clicker;
+    // fenbit Zrzuty (D14 c planu toru wrzut, WJ30k.3): gra pod logo wycięta, logo nic nie robi po kliknięciu.
     private UpdateChecker? _updateChecker;
     private bool _updateChecked;
 
@@ -54,10 +54,6 @@ public partial class AboutWindow : Window
         logoStream.Position = 0;
         _logoBitmap = new AvaloniaBitmap(logoStream);
         LogoImage.Source = _logoBitmap;
-        _clicker = new ShareXClickerControl(new ShareXClickerState(),
-            LogoImage, ClickerOverlay, ClickerParticleOverlay, SectionsViewer, ClickerHost, AboutPanel.Background,
-            [BrandText, ProductNameText, AboutDetailsPanel, CopyrightText]);
-
         // fenbit Zrzuty: marka, pochodzenie z ShareX, licencja, źródło z commitem i lista zmian (GPL-3.0).
         BrandText.Text = ShareX.Fenbit.Marka.Nazwa;
         BrandText.FontSize = 34;
@@ -82,7 +78,6 @@ public partial class AboutWindow : Window
         Opened += OnOpened;
         Closed += (_, _) =>
         {
-            _clicker.Dispose();
             _logoBitmap.Dispose();
         };
     }

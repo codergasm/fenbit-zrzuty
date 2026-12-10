@@ -220,7 +220,7 @@ public partial class StatsWindow : Window
         }
         else
         {
-            BusiestDayText.Text = "—";
+            BusiestDayText.Text = "-"; // fenbit Zrzuty (WJ30k.3): bez długiego myślnika
             SetNote(BusiestDayNoteText, Strings.StatsWindow_NothingYet);
         }
     }

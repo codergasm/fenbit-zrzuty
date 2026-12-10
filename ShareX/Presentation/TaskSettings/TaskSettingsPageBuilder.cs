@@ -983,7 +983,7 @@ internal sealed class TaskSettingsPageBuilder
 
                 TextBlock path = new()
                 {
-                    Text = $"— {action.Path}",
+                    Text = $"({action.Path})", // fenbit Zrzuty (WJ30k.3): bez długiego myślnika
                     TextTrimming = TextTrimming.CharacterEllipsis,
                     VerticalAlignment = VerticalAlignment.Center
                 };

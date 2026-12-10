@@ -38,7 +38,7 @@ public sealed class InspectWindowListItem : IDisposable
     public string ProcessName { get; }
     public AvaloniaBitmap? Icon { get; }
     public bool HasIcon => Icon != null;
-    public string DisplayName => string.IsNullOrWhiteSpace(ProcessName) ? Title : $"{Title}  —  {ProcessName}";
+    public string DisplayName => string.IsNullOrWhiteSpace(ProcessName) ? Title : $"{Title} ({ProcessName})"; // fenbit Zrzuty (WJ30k.3): bez długiego myślnika
 
     public InspectWindowListItem(IntPtr handle, string title, string processName, AvaloniaBitmap? icon)
     {

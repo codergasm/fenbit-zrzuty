@@ -69,17 +69,114 @@ public static class Marka
     }
 
     /// <summary>
+    /// Tekst bez długiego myślnika (zasada właściciela, D14 b planu toru wrzut, WJ30k.3): przedrostek marki
+    /// z myślnikiem („fenbit Zrzuty \u2014 Edytor”) daje dwukropek, każdy inny długi myślnik albo półpauza ze spacjami
+    /// daje przecinek; półpauza bez spacji (zakresy 2007\u20132026, kierunki) zostaje.
+    /// </summary>
+    public static string BezMyslnika(string tekst)
+    {
+        if (tekst.IndexOf('\u2014') < 0 && tekst.IndexOf('\u2013') < 0) return tekst;
+        return MyslnikZeSpacjami.Replace(BezMyslnikaPrzedrostka(tekst), ", ");
+    }
+
+    /// <summary>Wyłącznie przedrostek marki z myślnikiem („fenbit Zrzuty \u2014 X” = „fenbit Zrzuty: X”).</summary>
+    public static string BezMyslnikaPrzedrostka(string tekst)
+    {
+        foreach (char kreska in "\u2014\u2013")
+        {
+            string przedrostek = Nazwa + " " + kreska + " ";
+            if (tekst.StartsWith(przedrostek, StringComparison.Ordinal)) return Nazwa + ": " + tekst[przedrostek.Length..];
+        }
+        return tekst;
+    }
+
+    /// <summary>
+    /// Tekst zasobu w programie: wyjątki zamiany marki i brzmienia z nawiasem (WJ30k.3, spis w dzienniku toru wrzut),
+    /// inaczej zamiana nazwy i reguła <see cref="BezMyslnika"/>. Prawa autorskie (<c>AboutWindow_Copyright</c>) bez
+    /// zamiany marki: należą do zespołu ShareX (okno „O programie” pokazuje informację forka, a nie ten tekst).
+    /// </summary>
+    public static string TekstZasobu(string nazwa, string tekst)
+    {
+        if (nazwa == "AboutWindow_Copyright") return tekst;
+        if (Brzmienia.TryGetValue(tekst, out string? brzmienie)) return brzmienie;
+        return BezMyslnika(ZamienNazwe(tekst));
+    }
+
+    private static readonly System.Text.RegularExpressions.Regex MyslnikZeSpacjami =
+        new(@"\s+[\u2014\u2013]\s+", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    /// <summary>
+    /// Brzmienia per tekst dla pl i en (klucz: tekst oryginalny tłumaczenia, więc wyjątek dotyczy dokładnie tego
+    /// tłumaczenia; inne języki według reguły). Mechaniczna zamiana marki dawała tu zdania typu „Kolorowe ikony z fenbit
+    /// Zrzuty 21” albo nazwę „fenbit Zrzuty Photo Editor”, a reguła myślnika przecinek tam, gdzie lepszy jest nawias.
+    /// </summary>
+    private static readonly Dictionary<string, string> Brzmienia = UtworzBrzmienia();
+
+    private static Dictionary<string, string> UtworzBrzmienia()
+    {
+        Dictionary<string, string> wzory = new(StringComparer.Ordinal)
+        {
+            // IconPackPrompt_LegacyDescription (pl)
+            ["Kolorowe ikony z ShareX 21."] = "Kolorowe ikony z wcześniejszych wersji.",
+            // IconPackPrompt_LegacyDescription (en)
+            ["The colorful icons from ShareX 21."] = "The colorful icons from earlier versions.",
+            // EditorCommands_FormatDoesNotSupportLayers (pl)
+            ["„{0}” nie obsługuje warstw. Zapisać spłaszczoną kopię w tym formacie czy zapisać jako projekt ShareX Photo Editor, aby zachować warstwy?"] = "„{0}” nie obsługuje warstw. Zapisać spłaszczoną kopię w tym formacie czy zapisać jako projekt edytora zdjęć {marka}, aby zachować warstwy?",
+            // EditorCommands_FormatDoesNotSupportLayers (en)
+            ["\"{0}\" does not support layers. Save a flattened copy in this format, or save as a ShareX Photo Editor project to keep the layers?"] = "\"{0}\" does not support layers. Save a flattened copy in this format, or save as a {marka} photo editor project to keep the layers?",
+            // ImageIO_InvalidProject (pl)
+            ["Nie można otworzyć „{0}”, ponieważ nie jest to prawidłowy projekt ShareX Photo Editor lub plik jest uszkodzony."] = "Nie można otworzyć „{0}”, ponieważ nie jest to prawidłowy projekt edytora zdjęć {marka} lub plik jest uszkodzony.",
+            // ImageIO_InvalidProject (en)
+            ["Could not open \"{0}\" because it is not a valid ShareX Photo Editor project or the file is damaged."] = "Could not open \"{0}\" because it is not a valid {marka} photo editor project or the file is damaged.",
+            // ImageIO_ProjectFormat (pl)
+            ["Projekt ShareX Photo Editor"] = "Projekt edytora zdjęć {marka}",
+            // ImageIO_ProjectFormat (en)
+            ["ShareX Photo Editor Project"] = "{marka} photo editor project",
+            // StartScreen_Welcome (pl)
+            ["Witamy w ShareX"] = "Witamy w programie {marka}",
+            // IndexerText_Generated_by (pl)
+            ["Wygenerowano przez ShareX Directory Indexer w dniu {0:yyyy-MM-dd 'at' HH:mm:ss 'UTC'}. Najnowszą wersję można pobrać z: {1}"] = "Wygenerowano narzędziem indeksowania katalogów {marka} w dniu {0:yyyy-MM-dd 'at' HH:mm:ss 'UTC'}. Najnowszą wersję można pobrać z: {1}",
+            // AutoCaptureWindow_Status (pl)
+            ["Pozostały czas: {0} s ({1}%) \u2014 Łącznie: {2}"] = "Pozostały czas: {0} s ({1}%), łącznie: {2}",
+            // AutoCaptureWindow_Status (en)
+            ["Time left: {0} s ({1}%) \u2014 Total: {2}"] = "Time left: {0} s ({1}%), total: {2}",
+            // TaskSettingsWindow_WatchFolderSummary (pl)
+            ["{0} \u2014 {1} \u2014 Uwzględnij podfoldery: {2}"] = "{0} ({1}), uwzględnij podfoldery: {2}",
+            // TaskSettingsWindow_WatchFolderSummary (en)
+            ["{0} \u2014 {1} \u2014 Include subfolders: {2}"] = "{0} ({1}), include subfolders: {2}",
+            // SwatchesPanel_SwatchTip (pl)
+            ["#{0} \u2014 kliknięcie: kolor narzędzia, Alt/Ctrl+klik: tło, prawy przycisk: usuń"] = "#{0} (kliknięcie: kolor narzędzia, Alt/Ctrl+klik: tło, prawy przycisk: usuń)",
+            // SwatchesPanel_SwatchTip (en)
+            ["#{0} \u2014 click: foreground, Alt/Ctrl-click: background, right-click: delete"] = "#{0} (click: foreground, Alt/Ctrl-click: background, right-click: delete)",
+            // MetadataViewModel_Window_title_file (pl)
+            ["ShareX \u2014 metadane \u2014 {0}"] = "{marka}: metadane ({0})",
+            // BoxShareAccessLevel_Collaborators (pl)
+            ["Współpracownicy \u2014 tylko zaproszone osoby"] = "Współpracownicy (tylko zaproszone osoby)",
+            // BoxShareAccessLevel_Company (pl)
+            ["Firma \u2014 osoby w Twojej firmie"] = "Firma (osoby w Twojej firmie)",
+            // BoxShareAccessLevel_Open (pl)
+            ["Publiczne \u2014 osoby mające łącze"] = "Publiczne (osoby mające łącze)",
+        };
+        Dictionary<string, string> wynik = new(StringComparer.Ordinal);
+        foreach (KeyValuePair<string, string> wzor in wzory) wynik[wzor.Key] = wzor.Value.Replace("{marka}", Nazwa, StringComparison.Ordinal);
+        return wynik;
+    }
+
+    /// <summary>
     /// Raz przy starcie: tytuł każdego okna Avalonii i każdy zasób tekstowy klas <c>Strings</c> podanych zestawów
-    /// pokazuje nazwę marki zamiast nazwy ShareX.
+    /// pokazuje nazwę marki zamiast nazwy ShareX, bez długiego myślnika (w tytule okna wyłącznie przedrostek marki:
+    /// dalsza część tytułu bywa nazwą pliku człowieka).
     /// </summary>
     public static void Zainstaluj(IEnumerable<Assembly> zestawy)
     {
         Window.TitleProperty.Changed.AddClassHandler<Window>((okno, _) =>
         {
             string? tytul = okno.Title;
-            if (tytul != null && tytul.Contains(NazwaBazowa, StringComparison.Ordinal))
+            if (tytul == null) return;
+            string nowy = BezMyslnikaPrzedrostka(ZamienNazwe(tytul));
+            if (!string.Equals(nowy, tytul, StringComparison.Ordinal))
             {
-                okno.Title = ZamienNazwe(tytul);
+                okno.Title = nowy;
             }
         });
 
@@ -125,7 +222,7 @@ public static class Marka
         public override string? GetString(string name, CultureInfo? culture)
         {
             string? tekst = base.GetString(name, culture);
-            return tekst == null ? null : ZamienNazwe(tekst);
+            return tekst == null ? null : TekstZasobu(name, tekst);
         }
     }
 }

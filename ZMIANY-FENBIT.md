@@ -94,6 +94,10 @@ trafień na plik), paczka NuGet spoza listy paczek tagu bazowego i projekt „po
 | `ShareX/Presentation/About/AboutWindow.axaml.cs` | „O programie”: marka, informacja „na podstawie ShareX (ShareX Team)”, GPL 3.0, adres źródła z commitem, lista zmian, licencje bibliotek, projekt bazowy (krótkie opisy odnośników); bez odnośników do serwisów ShareX | GPL 3.0, marka | 2026-12-08, 2026-12-09 |
 | `ShareX/Presentation/ActionsToolbar/ActionsToolbarWindow.axaml` | nazwa w pasku działań z marki | marka | 2026-12-08 |
 | `ShareX.HelpersLib/ShareXResources.cs`, `ShareX.HelpersLib/Native/WindowsNativeWindow.cs`, `ShareX.ScreenCaptureLib/Presentation/ScreenRecording/ScreenRecordWindow.axaml.cs` | nazwa z marki (identyfikator klienta, tytuły okien natywnych, podpowiedź ikony nagrywania) | marka | 2026-12-08 |
+| `ShareX.Avalonia/Fenbit/Fenbit.cs` | teksty bez długiego myślnika w miejscu odczytu zasobu (`ZasobyMarki`, `Marka.TekstZasobu`): przedrostek marki z myślnikiem daje dwukropek („fenbit Zrzuty: Edytor obrazów”), inny myślnik ze spacjami przecinek, półpauza bez spacji (zakresy) zostaje; brzmienia per tekst dla pl i en (nawias zamiast myślnika, zdania po zamianie marki: „Kolorowe ikony z wcześniejszych wersji.”, „projekt edytora zdjęć fenbit Zrzuty”, „Witamy w programie fenbit Zrzuty”); prawa autorskie (`AboutWindow_Copyright`) bez zamiany marki; w tytule okna wyłącznie przedrostek marki (dalsza część bywa nazwą pliku) | zasada „bez długiego myślnika” właściciela, marka | 2026-12-10 |
+| `ShareX/Presentation/TaskSettings/TaskSettingsPageBuilder.cs`, `TaskSettingsWindow.axaml.cs`, `ShareX.Tools/Tools/InspectWindow/InspectWindowService.cs`, `ShareX.HistoryLib/Views/StatsWindow.axaml.cs` | literały z długim myślnikiem: ścieżka akcji w nawiasie, symbol argumentu z dwukropkiem, badanie okna „tytuł (proces)”, pusta wartość statystyk „-” | zasada „bez długiego myślnika” | 2026-12-10 |
+| `ShareX/Presentation/About/AboutWindow.axaml.cs` | bez gry pod logo (`ShareX/EasterEggs` niepodpięte, logo nic nie robi po kliknięciu) | decyzja właściciela (D14 c planu toru wrzut) | 2026-12-10 |
+| `ShareX/Infrastructure/ApplicationSettingsRuntime.cs` | menedżer obserwacji folderów nie startuje: folder z ustawień zadania (także z ręcznie zmienionego pliku ustawień) nie uruchamia zadań | bez wysyłki (obserwacja wysyłała nowe pliki z folderu) | 2026-12-10 |
 
 ## Świadomie bez zmian
 
@@ -106,9 +110,10 @@ trafień na plik), paczka NuGet spoza listy paczek tagu bazowego i projekt „po
 - Strona „Formaty schowka” w ustawieniach aplikacji (wzorce tekstu kopiowanego z zadań), podpowiedź strony kopii
   zapasowej o historii przesyłania i opcja historii „Zapisuj tylko wtedy, gdy adres URL nie jest pusty”: teksty bez
   działania sieciowego.
-- Zamiana nazwy w tekstach jest mechaniczna („ShareX” na „fenbit Zrzuty”), więc kilka zdań może brzmieć
-  nienaturalnie; jedyne znane zdanie z numerem wersji ShareX (opis ikon w oknie wyboru ikon) nie jest pokazywane,
-  bo okno wyboru ikon jest wyłączone.
+- Zamiana nazwy w tekstach jest mechaniczna („ShareX” na „fenbit Zrzuty”) poza brzmieniami per tekst dla pl i en
+  (lista zmian wyżej); w innych językach zdania z nazwą programu mogą brzmieć nienaturalnie. Długi myślnik
+  zamienia reguła także w innych językach. Zaślepki z długim myślnikiem w wyciętym monitorze sieci i w tytułach wyciętych filtrów
+  wysyłki zostają (człowiek ich nie widzi).
 - Projekty `ShareX.Setup`, `ShareX.Steam`, `ShareX.NativeMessagingHost` i `ShareX.ImageEditor.App` zostają w
   rozwiązaniu, ale build fenbit (publikacja `ShareX/ShareX.csproj`) ich nie buduje ani nie rozdaje.
 - Nagrywanie przez FFmpeg (poza domyślnym nagrywaniem natywnym) zapisuje ustawienia sterownika `screen-capture-recorder`

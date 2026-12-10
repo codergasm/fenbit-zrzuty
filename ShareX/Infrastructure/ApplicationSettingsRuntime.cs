@@ -108,9 +108,9 @@ internal static class ApplicationSettingsRuntime
             ApplyCore(refreshMenus: false);
             await hotkeyHost.UpdateHotkeysAsync();
 
-            ApplicationState.WatchFolderManager ??= new WatchFolderManager();
-            ApplicationState.WatchFolderManager.UpdateWatchFolders();
-            DebugHelper.WriteLine("WatchFolderManager started.");
+            // fenbit Zrzuty (WJ30k.3, propozycja r1.6 przeglądu WJ30): obserwacja folderów wycięta. Bez menedżera
+            // obserwacji żaden folder z ustawień zadania nie uruchamia zadań (strona ustawień woła go przez "?.").
+            DebugHelper.WriteLine("fenbit Zrzuty: obserwacja folderów wyłączona.");
 
             MainWindowIntegration.RefreshMenus();
         }

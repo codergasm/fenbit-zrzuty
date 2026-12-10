@@ -286,7 +286,7 @@ public partial class TaskSettingsWindow : Window
     private void AddArgumentToken(ContextMenu menu, CodeMenuEntryActions entry)
     {
         string token = entry.ToPrefixString();
-        MenuItem item = new() { Header = $"{token} — {entry.Description}" };
+        MenuItem item = new() { Header = $"{token}: {entry.Description}" }; // fenbit Zrzuty (WJ30k.3): bez długiego myślnika
         item.Click += (_, _) => InsertArgumentToken(token);
         menu.Items.Add(item);
     }
