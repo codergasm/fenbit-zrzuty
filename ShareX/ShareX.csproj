@@ -20,13 +20,14 @@
   <!--
     Precompile only ShareX assemblies, which CI signs after publishing.
     Recompiling third party assemblies would replace their files and strip the publishers' signatures.
+    fenbit Zrzuty: plik programu ($(AssemblyName), fenbitZrzuty) też prekompilowany.
   -->
   <Target Name="ExcludeThirdPartyAssembliesFromReadyToRun"
           BeforeTargets="_PrepareForReadyToRunCompilation"
           DependsOnTargets="_ComputeAssembliesToPostprocessOnPublish">
     <ItemGroup>
       <_ThirdPartyReadyToRunAssembly Include="@(ResolvedFileToPublish)"
-                                     Condition="'%(ResolvedFileToPublish.PostprocessAssembly)' == 'true' and !$([System.String]::Copy('%(ResolvedFileToPublish.Filename)').StartsWith('ShareX', StringComparison.OrdinalIgnoreCase))" />
+                                     Condition="'%(ResolvedFileToPublish.PostprocessAssembly)' == 'true' and !$([System.String]::Copy('%(ResolvedFileToPublish.Filename)').StartsWith('ShareX', StringComparison.OrdinalIgnoreCase)) and '%(ResolvedFileToPublish.Filename)' != '$(AssemblyName)'" />
       <PublishReadyToRunExclude Include="@(_ThirdPartyReadyToRunAssembly->'%(Filename)%(Extension)')" />
     </ItemGroup>
   </Target>

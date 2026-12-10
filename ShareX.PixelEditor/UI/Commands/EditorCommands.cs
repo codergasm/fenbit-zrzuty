@@ -77,7 +77,7 @@ public static partial class EditorCommands
                 C("file.save"), C("file.saveAs"), S,
                 C("file.export"), C("file.exportSheet"), S,
                 C("file.importSheet"), C("file.importFrames"), C("file.duplicate"), S,
-                C("file.upload"), C("file.copyImage"), S,
+                C("file.copyImage"), S, // fenbit Zrzuty: bez wysyłki obrazu (D13)
                 C("file.exit")),
             MenuNode.Sub(Strings.Menu_Edit,
                 C("edit.undo"), C("edit.redo"), S,
@@ -221,11 +221,7 @@ public static partial class EditorCommands
             copy.History.MarkModified();
             w.RefreshPanels();
         }, HasSprite);
-        R("file.upload", Strings.Command_Upload, null, w =>
-        {
-            using SKBitmap bitmap = FlattenBitmap(w.Sprite!, w.Sprite!.ActiveFrame, w.Settings.ExportScale);
-            w.Services.UploadImage?.Invoke(bitmap);
-        }, w => w.Sprite != null && w.Services.UploadImage != null);
+        // fenbit Zrzuty: bez polecenia wysyłki obrazu „file.upload” (menu i paleta poleceń, D13).
         R("file.copyImage", Strings.Command_CopyImage, null, w =>
         {
             using SKBitmap bitmap = FlattenBitmap(w.Sprite!, w.Sprite!.ActiveFrame, w.Settings.ExportScale);

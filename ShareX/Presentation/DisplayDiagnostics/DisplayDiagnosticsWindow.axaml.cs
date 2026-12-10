@@ -80,7 +80,8 @@ public partial class DisplayDiagnosticsWindow : Window
             result = new DisplayDiagnosticsResult { Text = $"Display diagnostics failed:{Environment.NewLine}{e}" };
         }
 
-        _report = result.Text;
+        // fenbit Zrzuty: raport z nazwą marki i plikiem programu zamiast „ShareX” i „ShareX.exe”.
+        _report = ShareX.Fenbit.Marka.ZamienNazwe(result.Text.Replace("ShareX.exe", Path.GetFileName(Environment.ProcessPath) ?? "fenbitZrzuty.exe", StringComparison.Ordinal));
         ReportTextBox.Text = _report;
         ReportTextBox.CaretIndex = 0;
         LayoutView.SetMonitors(result.Monitors, result.CursorPosition);
@@ -129,7 +130,8 @@ public partial class DisplayDiagnosticsWindow : Window
         IStorageFile? file = await StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
             Title = Strings.DisplayDiagnosticsWindow_SaveDialogTitle,
-            SuggestedFileName = $"ShareX-display-diagnostics-{DateTime.Now.ToString("yyyy-MM-dd-HHmmss", CultureInfo.InvariantCulture)}.txt",
+            // fenbit Zrzuty: nazwa pliku programu zamiast „ShareX”.
+            SuggestedFileName = $"{typeof(Program).Assembly.GetName().Name}-display-diagnostics-{DateTime.Now.ToString("yyyy-MM-dd-HHmmss", CultureInfo.InvariantCulture)}.txt",
             DefaultExtension = "txt",
             FileTypeChoices =
             [

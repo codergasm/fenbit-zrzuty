@@ -1639,8 +1639,8 @@ namespace ShareX
             PixelEditorServices services = new PixelEditorServices
             {
                 SettingsFilePath = StartupOptions.Sandbox ? null : Path.Combine(AppPaths.PersonalFolder, "PixelEditor.json"),
-                DefaultFolder = GetScreenshotsFolder(taskSettings),
-                UploadImage = skBitmap => UploadImageOnUiThread(skBitmap.Copy(), taskSettings)
+                DefaultFolder = GetScreenshotsFolder(taskSettings)
+                // fenbit Zrzuty: bez wysyłki z edytora pikseli (D13).
             };
 
             PixelEditorIntegration.Show(services, filePaths);

@@ -107,8 +107,9 @@ public static class Marka
 
     /// <summary>
     /// Brzmienia per tekst dla pl i en (klucz: tekst oryginalny tłumaczenia, więc wyjątek dotyczy dokładnie tego
-    /// tłumaczenia; inne języki według reguły). Mechaniczna zamiana marki dawała tu zdania typu „Kolorowe ikony z fenbit
-    /// Zrzuty 21” albo nazwę „fenbit Zrzuty Photo Editor”, a reguła myślnika przecinek tam, gdzie lepszy jest nawias.
+    /// tłumaczenia; inne języki według reguły). Mechaniczna zamiana marki dawała tu zdania typu „Dziękujemy za pobranie
+    /// fenbit Zrzuty” albo nazwę „fenbit Zrzuty Photo Editor”, a reguła myślnika przecinek tam, gdzie lepszy jest nawias.
+    /// Przy aktualizacji ShareX klucze sprawdza się z zasobami nowego wydania (tekst zmieniony w ShareX = wpis martwy).
     /// </summary>
     private static readonly Dictionary<string, string> Brzmienia = UtworzBrzmienia();
 
@@ -116,10 +117,6 @@ public static class Marka
     {
         Dictionary<string, string> wzory = new(StringComparer.Ordinal)
         {
-            // IconPackPrompt_LegacyDescription (pl)
-            ["Kolorowe ikony z ShareX 21."] = "Kolorowe ikony z wcześniejszych wersji.",
-            // IconPackPrompt_LegacyDescription (en)
-            ["The colorful icons from ShareX 21."] = "The colorful icons from earlier versions.",
             // EditorCommands_FormatDoesNotSupportLayers (pl)
             ["„{0}” nie obsługuje warstw. Zapisać spłaszczoną kopię w tym formacie czy zapisać jako projekt ShareX Photo Editor, aby zachować warstwy?"] = "„{0}” nie obsługuje warstw. Zapisać spłaszczoną kopię w tym formacie czy zapisać jako projekt edytora zdjęć {marka}, aby zachować warstwy?",
             // EditorCommands_FormatDoesNotSupportLayers (en)
@@ -134,6 +131,12 @@ public static class Marka
             ["ShareX Photo Editor Project"] = "{marka} photo editor project",
             // StartScreen_Welcome (pl)
             ["Witamy w ShareX"] = "Witamy w programie {marka}",
+            // StartScreen_ThankYou (pl, ShareX 22.5)
+            ["Dziękujemy za pobranie ShareX"] = "Dziękujemy za pobranie programu {marka}",
+            // File_Project edytora pikseli (pl, ShareX 22.5)
+            ["Sprite edytora pikseli ShareX"] = "Sprite edytora pikseli {marka}",
+            // File_Project edytora pikseli (en, ShareX 22.5)
+            ["ShareX Pixel editor sprite"] = "{marka} pixel editor sprite",
             // IndexerText_Generated_by (pl)
             ["Wygenerowano przez ShareX Directory Indexer w dniu {0:yyyy-MM-dd 'at' HH:mm:ss 'UTC'}. Najnowszą wersję można pobrać z: {1}"] = "Wygenerowano narzędziem indeksowania katalogów {marka} w dniu {0:yyyy-MM-dd 'at' HH:mm:ss 'UTC'}. Najnowszą wersję można pobrać z: {1}",
             // AutoCaptureWindow_Status (pl)

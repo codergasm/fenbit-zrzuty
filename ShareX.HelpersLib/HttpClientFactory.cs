@@ -65,10 +65,11 @@ namespace ShareX.HelpersLib
                         ConnectTimeout = TimeSpan.FromSeconds(30),
                         PooledConnectionIdleTimeout = TimeSpan.FromMinutes(2),
                         PooledConnectionLifetime = TimeSpan.FromMinutes(10),
-                        // A null Proxy with UseProxy enabled uses the system proxy.
-                        Proxy = proxy,
+                        // fenbit Zrzuty: bez pośrednika, także systemowego; jego wyszukiwanie (WPAD, plik PAC) biegnie
+                        // poza gniazdem, które odmawia (D13).
+                        Proxy = null,
                         UseCookies = false,
-                        UseProxy = proxyInfo.ProxyMethod != ProxyMethod.None
+                        UseProxy = false
                     };
 
                     if (proxyInfo.ProxyMethod == ProxyMethod.Automatic && !string.IsNullOrEmpty(proxyInfo.Username))
