@@ -26,6 +26,7 @@
 #nullable enable
 
 using Avalonia.Controls;
+using Avalonia.Input;
 using ShareX.AvaloniaUI.Theming;
 using ShareX.HelpersLib;
 using ShareX.Localization;
@@ -80,6 +81,7 @@ public partial class AboutWindow : Window
         {
             _logoBitmap.Dispose();
         };
+        KeyDown += OnWindowKeyDown;
     }
 
     private async void OnOpened(object? sender, EventArgs e)
@@ -139,6 +141,15 @@ public partial class AboutWindow : Window
         string commit = string.IsNullOrEmpty(ShareX.Fenbit.Marka.Commit) ? "build lokalny" : "commit " + ShareX.Fenbit.Marka.Commit[..Math.Min(12, ShareX.Fenbit.Marka.Commit.Length)];
         return $"Na podstawie programu ShareX (ShareX Team, Copyright (c) 2007-2026), licencja GNU GPL 3.0. " +
             $"Kod źródłowy: {ShareX.Fenbit.Marka.Zrodlo} ({commit}), lista zmian w pliku ZMIANY-FENBIT.md.";
+    }
+
+    private void OnWindowKeyDown(object? sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape)
+        {
+            e.Handled = true;
+            Close();
+        }
     }
 
     private static IReadOnlyList<AboutSection> CreateSections()
