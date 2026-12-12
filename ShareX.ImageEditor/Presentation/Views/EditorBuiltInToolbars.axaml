@@ -270,16 +270,7 @@
                                                 Classes="bottom-toolbar-icon"/>
                 </Button>
 
-                <Button Classes="bottom-toolbar-button"
-                        Command="{Binding UploadCommand}"
-                        IsEnabled="{Binding HasPreviewImage}"
-                        IsVisible="{Binding ShowBottomToolbar}"
-                        ToolTip.Tip="{x:Static res:Strings.EditorView_UploadimageCtrlU}"
-                        ToolTip.Placement="Top"
-                        ToolTip.VerticalOffset="-5">
-                    <iconControls:IconPresenter Icon="{x:Static editorTheming:EditorIcons.ActionUpload}"
-                                                Classes="bottom-toolbar-icon"/>
-                </Button>
+                <!-- fenbit Zrzuty: bez przycisku wysyłki obrazu (D13). -->
             </StackPanel>
         </Border>
     </Grid>

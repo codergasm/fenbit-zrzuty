@@ -1447,13 +1447,7 @@ namespace ShareX.ImageEditor.Presentation.Views
                                 e.Handled = true;
                             }
                             break;
-                        case Key.U:
-                            if (vm.UploadCommand.CanExecute(null))
-                            {
-                                vm.UploadCommand.Execute(null);
-                                e.Handled = true;
-                            }
-                            break;
+                        // fenbit Zrzuty: bez skrótu wysyłki Ctrl+U (D13).
                     }
                 }
                 else if (e.KeyModifiers == KeyModifiers.None || e.KeyModifiers == KeyModifiers.Shift)

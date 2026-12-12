@@ -1518,11 +1518,7 @@ namespace ShareX
                     Bitmap bmp = skBitmap.Copy();
                     PinToScreen(bmp, taskSettings);
                 },
-                UploadImageRequested = (skBitmap) =>
-                {
-                    Bitmap bmp = skBitmap.Copy();
-                    UploadImageOnUiThread(bmp, taskSettings);
-                },
+                // fenbit Zrzuty: bez wysyłki z edytora obrazów (D13).
                 CaptureRegionRequested = async () => await RegionCaptureTasks.GetRegionImageAsync(taskSettings.CaptureSettings.RegionCaptureOptions),
                 CaptureFullscreenRequested = () => Task.FromResult(GetScreenshot(taskSettings).CaptureFullscreen())
             };
@@ -1613,7 +1609,7 @@ namespace ShareX
             {
                 SettingsFilePath = StartupOptions.Sandbox ? null : Path.Combine(AppPaths.PersonalFolder, "PhotoEditor.json"),
                 DefaultFolder = GetScreenshotsFolder(taskSettings),
-                UploadImage = skBitmap => UploadImageOnUiThread(skBitmap.Copy(), taskSettings),
+                // fenbit Zrzuty: bez wysyłki z edytora zdjęć (D13).
                 CopyImage = skBitmap => CopyImageOnUiThread(skBitmap),
                 PinImage = skBitmap => PinToScreen(skBitmap.Copy(), taskSettings),
                 PrintImage = skBitmap => PrintImageOnUiThread(skBitmap.Copy()),
